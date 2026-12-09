@@ -28,7 +28,6 @@
       line-height: 1.6;
     }
 
-    /* Sticky Collapsible Navigation */
     header {
       position: sticky;
       top: 0;
@@ -57,4 +56,261 @@
       width: auto;
     }
     .brand-text {
-      font-
+      font-family: 'Graduate', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--brand-red-hover); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.4rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #141418;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 5.5rem 1.5rem 4.5rem;
+      background: radial-gradient(circle at top, rgba(158, 11, 15, 0.22), transparent 65%);
+    }
+    .hero-logo {
+      height: 150px;
+      width: auto;
+      margin-bottom: 1.25rem;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6));
+    }
+    .hero h1 {
+      font-family: 'Graduate', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+    .hero .sub-brand {
+      font-family: 'Graduate', serif;
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brand-red);
+      color: #fff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--brand-red-hover);
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      font-family: 'Graduate', serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--brand-red);
+      padding-left: 0.85rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .card h3 {
+      color: #fff;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .card ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .card li {
+      padding: 0.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 600px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-red-hover);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <img src="images/logo-6.svg" alt="Six on Friday Logo" />
+        <span class="brand-text">SIX ON FRIDAY</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links" onclick="this.classList.remove('open')">
+        <li><a href="#about">About</a></li>
+        <li><a href="#shows">Shows</a></li>
+        <li><a href="#setlist">Setlist</a></li>
+        <li><a href="#press">Press Kit</a></li>
+        <li><a href="#book">Book Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <img src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" class="hero-logo" />
+    <h1>SIX ON FRIDAY</h1>
+    <div class="sub-brand">THE BAND</div>
+    <p>High-energy 80s, 90s, and 2000s pop-rock party anthems built to keep dance floors packed all night.</p>
+    <a href="#book" class="btn">Book Six on Friday</a>
+  </main>
+
+  <section id="about" class="reveal">
+    <h2>About the Band</h2>
+    <p style="color: var(--text-muted); max-width: 750px;">
+      Six on Friday brings together classic arena-rock hooks, 90s sing-alongs, and upbeat 2000s/2010s pop-rock hits. From neighborhood festivals and private events to packed local venues, we deliver a tight, crowd-driven show from the first downbeat to the encore.
+    </p>
+  </section>
+
+  <section id="shows" class="reveal">
+    <h2>Upcoming Shows</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Date &amp; Venue TBA</h3>
+        <p>Check back soon for our next live dates—or contact us below to book your venue or private event.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setlist" class="reveal">
+    <h2>Sample Setlist</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>80s &amp; 90s Rock Classics</h3>
+        <ul>
+          <li>Don't Stop Believin' &ndash; Journey</li>
+          <li>Walk This Way &ndash; Aerosmith</li>
+          <li>Mr. Brightside &ndash; The Killers</li>
+          <li>Free Bird (Encore) &ndash; Lynyrd Skynyrd</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2000s &amp; 2010s Pop-Rock</h3>
+        <ul>
+          <li>Shake It &ndash; Metro Station</li>
+          <li>Hot N Cold &ndash; Katy Perry</li>
+          <li>Still Into You &ndash; Paramore</li>
+          <li>Shut Up and Dance &ndash; WALK THE MOON</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="press" class="reveal">
+    <h2>Press Kit &amp; Media</h2>
+    <div class="card" style="max-width: 520px;">
+      <h3>Promoter &amp; Venue Assets</h3>
+      <p style="margin-bottom: 1rem;">Download our transparent high-resolution logo for show flyers, digital marquees, and event listings.</p>
+      <a href="images/logo-6.png" download="Six-on-Friday-Logo.png" class="btn">Download High-Res PNG Logo</a>
+    </div>
+  </section>
+
+  <section id="book" class="reveal">
+    <h2>Book the Band</h2>
+    <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <input type="text" name="name" placeholder="Your Name / Venue" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="text" name="event
