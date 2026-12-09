@@ -147,6 +147,7 @@
     }
     .close-btn:hover { background: var(--red-hi); transform: scale(1.08); }
     .overlay.open .close-btn { opacity: 1; }
+
     .close-text-btn {
       margin-top: 1.35rem;
       background: rgba(255,255,255,0.07);
@@ -161,9 +162,6 @@
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .close-text-btn:hover { background: var(--red); border-color: var(--red); }
-    }
-    .close-btn:hover { background: var(--red-hi); transform: scale(1.08); }
-    .overlay.open .close-btn { opacity: 1; }
 
     .bio-panel {
       background: var(--card);
@@ -271,6 +269,7 @@
         <h3 id="bio-name"></h3>
         <div class="bio-tag" id="bio-role"></div>
         <p id="bio-text"></p>
+        <button class="close-text-btn" onclick="closeMember()">&#10005; Close Bio</button>
       </div>
     </div>
   </div>
