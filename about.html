@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Six on Friday</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo-6.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Debute';
+      src: url('fonts/Debute.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root { --bg: #0e0e11; --card: #18181d; --red: #9e0b0f; --red-hi: #c41217; --txt: #f4f4f6; --muted: #a8a8b3; --line: rgba(255,255,255,0.08); --display: 'Debute', 'Chakra Petch', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; overflow-x: hidden; }
+
+    /* Sticky Frosted Header */
+    header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
+    header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
+    .nav { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--txt); }
+    .brand img { height: 44px; width: auto; }
+    .brand span { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.06em; }
+    .links { display: flex; gap: 1.75rem; list-style: none; }
+    .links a { color: var(--txt); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s; }
+    .links a:hover, .links a.active { color: var(--red-hi); }
+
+    .toggle { display: none; background: none; border: 1px solid var(--line); padding: 0.55rem 0.6rem; border-radius: 6px; cursor: pointer; }
+    .toggle span { display: block; width: 22px; height: 2px; background: var(--txt); margin: 4px 0; border-radius: 2px; transition: transform 0.28s ease, opacity 0.2s ease; }
+    .toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .toggle.active span:nth-child(2) { opacity: 0; }
+    .toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .toggle { display: block; }
+      .links { flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(14,14,17,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 0 1.5rem; gap: 0; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; border-bottom: 1px solid transparent; transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.32s ease, visibility 0.32s ease; }
+      .links.open { max-height: 320px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
+      .links li a { display: block; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .links li:last-child a { border-bottom: none; }
+    }
+
+    /* Sections */
+    .band-hero { background: radial-gradient(circle at top, rgba(158,11,15,0.2), transparent 65%); }
+    section { max-width: 1060px; margin: 0 auto; padding: 4.25rem 1.5rem; border-bottom: 1px solid var(--line); }
+    h1, h2 { font-family: var(--display); letter-spacing: 0.05em; border-left: 4px solid var(--red); padding-left: 0.85rem; margin-bottom: 1.35rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+    h2 { font-size: 1.85rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 780px; margin-bottom: 1rem; }
+    .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    /* Scattered 5-Member Photo Stage (Desktop) */
+    .scatter-stage { position: relative; height: 590px; width: 100%; margin-top: 1rem; }
+    .member-card {
+      position: absolute;
+      width: 215px;
+      background: #1c1c22;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 0.65rem 0.65rem 0.85rem;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: rotate(var(--rot));
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .member-card:hover {
+      transform: rotate(0deg) scale(1.05);
+      border-color: var(--red-hi);
+      box-shadow: 0 18px 40px rgba(158,11,15,0.35);
+      z-index: 20;
+    }
+    .member-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; background: #111115; }
+    .member-label { margin-top: 0.6rem; text-align: center; font-family: var(--display); font-size: 1rem; letter-spacing: 0.04em; color: var(--txt); }
+    .member-role { text-align: center; font-size: 0.78rem; color: var(--muted); }
+
+    /* Scattered Positions for the 5 Members */
+    .m1 { top: 4%; left: 4%; --rot: -4deg; }
+    .m2 { top: 2%; left: 39%; --rot: 3deg; }
+    .m3 { top: 6%; right: 4%; --rot: -3deg; }
+    .m4 { bottom: 4%; left: 19%; --rot: 4deg; }
+    .m5 { bottom: 3%; right: 18%; --rot: -3.5deg; }
+
+    /* Staggered Collage Grid on Mobile */
+    @media (max-width: 768px) {
+      .scatter-stage { position: static; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; padding: 0.5rem 0; }
+      .member-card { position: static; width: 100%; }
+      .m5 { grid-column: 1 / -1; max-width: 210px; justify-self: center; }
+    }
+
+    /* Fullscreen Modal Overlay & FLIP Photo Stage */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10,10,13,0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      max-width: 880px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .photo-slot { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2020;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(14,14,17,0.82);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .close-btn:hover { background: var(--red-hi); transform: scale(1.08); }
+    .overlay.open .close-btn { opacity: 1; }
+
+    .bio-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity 0.32s ease 0.1s, transform 0.32s ease 0.1s;
+    }
+    .overlay.open .bio-panel { opacity: 1; transform: translateX(0); }
+    .bio-panel h3 { font-family: var(--display); font-size: 1.9rem; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .bio-tag { display: inline-block; color: var(--red-hi); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+    .bio-panel p { color: var(--muted); font-size: 1rem; }
+
+    .flying-photo {
+      position: fixed;
+      z-index: 2010;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.18);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.75);
+      pointer-events: none;
+      transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1), left 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 768px) {
+      .modal-box { grid-template-columns: 1fr; max-width: 400px; gap: 1.15rem; }
+      .photo-slot { max-width: 240px; margin: 0 auto; }
+      .bio-panel { padding: 1.35rem; transform: translateY(14px); }
+      .overlay.open .bio-panel { transform: translateY(0); }
+      .bio-panel h3 { font-size: 1.5rem; }
+    }
+
+    footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand"><img src="images/logo-6.svg" alt="Six on Friday Logo" /><span>SIX ON FRIDAY</span></a>
+      <button class="toggle" aria-label="Toggle Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      <ul class="links" onclick="closeMenu()">
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="index.html#shows">Shows</a></li>
+        <li><a href="index.html#setlist">Setlist</a></li>
+        <li><a href="index.html#press">Press Kit</a></li>
+        <li><a href="index.html#book">Book Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="band-hero">
+    <section>
+      <h1>About Six on Friday</h1>
+      <p class="lead">Six on Friday brings together classic 80s arena-rock hooks, 90s sing-alongs, and high-energy 2000s/2010s pop-rock hits built to keep the room moving all night.</p>
+      <p class="lead">From local bars and summer street fests to private parties, we focus on tight musicianship, big vocal harmonies, and back-to-back crowd favorites.</p>
+    </section>
+  </div>
+
+  <section style="border-bottom: none;">
+    <h2>Meet the Band</h2>
+    <p class="hint">Tap any photo to zoom in and read their bio.</p>
+
+    <div class="scatter-stage">
+      <div class="member-card m1" data-name="Member One" data-role="Lead Vocals" data-bio="Add Member One's bio here—favorite songs to perform live, musical influences, and what they bring to the stage.">
+        <img src="images/logo-6.svg" alt="Member One" />
+        <div class="member-label">Member One</div>
+        <div class="member-role">Lead Vocals</div>
+      </div>
+
+      <div class="member-card m2" data-name="Member Two" data-role="Lead Guitar &amp; Vocals" data-bio="Add Member Two's bio here—gear highlights, favorite 80s/90s guitar solos, and band backstory.">
+        <img src="images/logo-6.svg" alt="Member Two" />
+        <div class="member-label">Member Two</div>
+        <div class="member-role">Lead Guitar</div>
+      </div>
+
+      <div class="member-card m3" data-name="Member Three" data-role="Rhythm Guitar &amp; Keys" data-bio="Add Member Three's bio here—synth hooks, harmony parts, and favorite crowd sing-alongs.">
+        <img src="images/logo-6.svg" alt="Member Three" />
+        <div class="member-label">Member Three</div>
+        <div class="member-role">Guitar &amp; Keys</div>
+      </div>
+
+      <div class="member-card m4" data-name="Member Four" data-role="Bass Guitar" data-bio="Add Member Four's bio here—holding down the low end from classic rock grooves to 2000s pop-punk basslines.">
+        <img src="images/logo-6.svg" alt="Member Four" />
+        <div class="member-label">Member Four</div>
+        <div class="member-role">Bass</div>
+      </div>
+
+      <div class="member-card m5" data-name="Member Five" data-role="Drums &amp; Percussion" data-bio="Add Member Five's bio here—keeping the tempo locked in and driving every dance-floor anthem.">
+        <img src="images/logo-6.svg" alt="Member Five" />
+        <div class="member-label">Member Five</div>
+        <div class="member-role">Drums</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expand / Retreat Member Modal -->
+  <div class="overlay" id="overlay" onclick="if(event.target === this) closeMember()">
+    <div class="modal-box">
+      <div class="photo-slot" id="photo-slot">
+        <button class="close-btn" aria-label="Close member bio" onclick="closeMember()">&#10005;</button>
+      </div>
+      <div class="bio-panel">
+        <h3 id="bio-name"></h3>
+        <div class="bio-tag" id="bio-role"></div>
+        <p id="bio-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 Six on Friday. All rights reserved.</footer>
+
+  <script>
+    const links = document.querySelector('.links'), toggle = document.querySelector('.toggle');
+    function toggleMenu() { links.classList.toggle('open'); toggle.classList.toggle('active'); }
+    function closeMenu() { links.classList.remove('open'); toggle.classList.remove('active'); }
+
+    const overlay = document.getElementById('overlay');
+    const photoSlot = document.getElementById('photo-slot');
+    const bioName = document.getElementById('bio-name');
+    const bioRole = document.getElementById('bio-role');
+    const bioText = document.getElementById('bio-text');
+
+    let activeCard = null;
+    let activeImg = null;
+    let flyer = null;
+
+    document.querySelectorAll('.member-card').forEach(card => {
+      card.addEventListener('click', () => openMember(card));
+    });
+
+    function openMember(card) {
+      if (flyer) return;
+      activeCard = card;
+      activeImg = card.querySelector('img');
+
+      bioName.textContent = card.dataset.name;
+      bioRole.textContent = card.dataset.role;
+      bioText.textContent = card.dataset.bio;
+
+      const start = activeImg.getBoundingClientRect();
+      const rot = getComputedStyle(card).getPropertyValue('--rot').trim() || '0deg';
+
+      flyer = document.createElement('img');
+      flyer.src = activeImg.src;
+      flyer.alt = activeImg.alt;
+      flyer.className = 'flying-photo';
+      flyer.style.top = start.top + 'px';
+      flyer.style.left = start.left + 'px';
+      flyer.style.width = start.width + 'px';
+      flyer.style.height = start.height + 'px';
+      flyer.style.transform = `rotate(${rot})`;
+      document.body.appendChild(flyer);
+
+      activeImg.style.visibility = 'hidden';
+      overlay.classList.add('open');
+
+      const dest = photoSlot.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        flyer.style.top = dest.top + 'px';
+        flyer.style.left = dest.left + 'px';
+        flyer.style.width = dest.width + 'px';
+        flyer.style.height = dest.height + 'px';
+        flyer.style.transform = 'rotate(0deg)';
+      });
+    }
+
+    function closeMember() {
+      if (!flyer || !activeImg) return;
+      const back = activeImg.getBoundingClientRect();
+      const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
+
+      overlay.classList.remove('open');
+      flyer.style.top = back.top + 'px';
+      flyer.style.left = back.left + 'px';
+      flyer.style.width = back.width + 'px';
+      flyer.style.height = back.height + 'px';
+      flyer.style.transform = `rotate(${rot})`;
+
+      const done = () => {
+        if (flyer) { flyer.remove(); flyer = null; }
+        if (activeImg) { activeImg.style.visibility = 'visible'; activeImg = null; }
+        activeCard = null;
+      };
+      flyer.addEventListener('transitionend', done, { once: true });
+      setTimeout(done, 420);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMember();
+    });
+  </script>
+</body>
+</html>
