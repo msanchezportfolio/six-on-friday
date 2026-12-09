@@ -34,7 +34,10 @@
       .links li:last-child a { border-bottom: none; }
     }
     .hero { text-align: center; padding: 5.5rem 1.5rem 4.5rem; background: radial-gradient(circle at top, rgba(158,11,15,0.22), transparent 65%); }
-    .hero img { height: 150px; width: auto; margin-bottom: 1.25rem; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); }
+    .logo-wrap { position: relative; display: inline-block; margin-bottom: 1.25rem; }
+    #hero-logo { height: 150px; width: auto; display: block; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    #hero-logo.pop { transform: scale(1.12); }
+    .mini-logo { position: absolute; width: 22px; height: auto; left: 50%; top: 50%; pointer-events: none; user-select: none; z-index: 10; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)); }
     .hero h1 { font-family: 'Graduate', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0.08em; margin-bottom: 0.25rem; }
     .sub { font-family: 'Graduate', serif; font-size: 1rem; letter-spacing: 0.28em; color: var(--muted); margin-bottom: 1.5rem; }
     .hero p { max-width: 620px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem; }
@@ -71,7 +74,9 @@
     </div>
   </header>
   <main id="home" class="hero">
-    <img src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
+    <div class="logo-wrap" id="logo-wrap">
+      <img id="hero-logo" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
+    </div>
     <h1>SIX ON FRIDAY</h1>
     <div class="sub">THE BAND</div>
     <p>High-energy 80s, 90s, and 2000s pop-rock party anthems built to keep dance floors packed all night.</p>
@@ -113,6 +118,40 @@
     function closeMenu() { links.classList.remove('open'); toggle.classList.remove('active'); }
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    const heroLogo = document.getElementById('hero-logo');
+    const logoWrap = document.getElementById('logo-wrap');
+    heroLogo.addEventListener('click', () => {
+      heroLogo.classList.remove('pop');
+      void heroLogo.offsetWidth;
+      heroLogo.classList.add('pop');
+      setTimeout(() => heroLogo.classList.remove('pop'), 180);
+
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('img');
+        p.src = 'images/logo-6.svg';
+        p.className = 'mini-logo';
+        logoWrap.appendChild(p);
+
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.45;
+        const dist = 55 + Math.random() * 65;
+        const dx = Math.cos(angle) * dist;
+        const dyPeak = Math.sin(angle) * dist - 25;
+        const dyDrop = dyPeak + 45 + Math.random() * 25;
+        const rot = (Math.random() - 0.5) * 90;
+        const scale = 0.65 + Math.random() * 0.45;
+
+        p.animate([
+          { transform: 'translate(-50%, -50%) scale(0.3) rotate(0deg)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx * 0.75}px), calc(-50% + ${dyPeak}px)) scale(${scale}) rotate(${rot * 0.6}deg)`, opacity: 1, offset: 0.45 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dyDrop}px)) scale(${scale * 0.7}) rotate(${rot}deg)`, opacity: 0 }
+        ], {
+          duration: 750 + Math.random() * 200,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        }).onfinish = () => p.remove();
+      }
+    });
   </script>
 </body>
 </html>
