@@ -183,12 +183,28 @@
     }
 
     @media (max-width: 768px) {
-      .modal-box { grid-template-columns: 1fr; max-width: 400px; gap: 1.15rem; }
-      .photo-slot { max-width: 240px; margin: 0 auto; }
-      .bio-panel { padding: 1.35rem; transform: translateY(14px); }
+      .overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 2rem 1.25rem;
+      }
+      .modal-box {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        gap: 0.9rem;
+        margin: auto 0;
+      }
+      .photo-slot {
+        width: min(175px, 44vw);
+        margin: 0 auto;
+      }
+      .bio-panel { padding: 1.2rem; transform: translateY(14px); }
       .overlay.open .bio-panel { transform: translateY(0); }
-      .bio-panel h3 { font-size: 1.5rem; }
-      .close-btn { top: -13px; right: -10px; width: 36px; height: 36px; }
+      .bio-panel h3 { font-size: 1.4rem; }
+      .bio-tag { margin-bottom: 0.65rem; font-size: 0.82rem; }
+      .bio-panel p { font-size: 0.94rem; line-height: 1.5; }
+      .close-btn { top: -12px; right: -10px; width: 36px; height: 36px; }
     }
 
     footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); font-size: 0.9rem; }
@@ -312,6 +328,7 @@
       document.body.appendChild(flyer);
 
       activeImg.style.visibility = 'hidden';
+      overlay.scrollTop = 0;
       overlay.classList.add('open');
 
       const dest = photoSlot.getBoundingClientRect();
@@ -334,6 +351,7 @@
       const back = currentImg.getBoundingClientRect();
       const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
 
+      currentFlyer.style.transition = '';
       overlay.classList.remove('open');
       currentFlyer.style.top = back.top + 'px';
       currentFlyer.style.left = back.left + 'px';
@@ -355,6 +373,14 @@
       currentFlyer.addEventListener('transitionend', done, { once: true });
       setTimeout(done, 420);
     }
+
+    overlay.addEventListener('scroll', () => {
+      if (!flyer || isClosing || !overlay.classList.contains('open')) return;
+      const dest = photoSlot.getBoundingClientRect();
+      flyer.style.transition = 'none';
+      flyer.style.top = dest.top + 'px';
+      flyer.style.left = dest.left + 'px';
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeMember();
