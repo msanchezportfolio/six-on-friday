@@ -11,7 +11,7 @@
   <style>
     :root { --bg: #0e0e11; --card: #18181d; --red: #9e0b0f; --red-hi: #c41217; --txt: #f4f4f6; --muted: #a8a8b3; --line: rgba(255,255,255,0.08); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; }
 
     /* Sticky Frosted Header */
@@ -157,7 +157,7 @@
     </div>
     <h1>SIX ON FRIDAY</h1>
     <div class="sub">ROCK COVER BAND</div>
-    <p>80s, 90s, and 2000s pop-rock hits.</p>
+    <p>Covering 80s, 90s, and 2000s pop-rock hits.</p>
     <a href="#book" class="btn">Book Six on Friday</a>
   </main>
 
@@ -192,6 +192,22 @@
     const links = document.querySelector('.links'), toggle = document.querySelector('.toggle');
     function toggleMenu() { links.classList.toggle('open'); toggle.classList.toggle('active'); }
     function closeMenu() { links.classList.remove('open'); toggle.classList.remove('active'); }
+
+    /* Exact Header-Offset Anchor Scrolling */
+    const siteHeader = document.querySelector('header');
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const id = anchor.getAttribute('href');
+        if (id.length < 2) return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - siteHeader.offsetHeight - 4;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        history.pushState(null, '', id);
+      });
+    });
+
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
