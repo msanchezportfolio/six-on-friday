@@ -68,7 +68,7 @@
     .btn { display: inline-block; background: var(--red); color: #fff; padding: 0.85rem 1.8rem; border-radius: 6px; text-decoration: none; font-weight: 700; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
     .btn:hover { background: var(--red-hi); transform: translateY(-2px); }
 
-    /* Content Sections */
+    /* Upcoming Shows Section */
     section { max-width: 1000px; margin: 0 auto; padding: 4.5rem 1.5rem; border-top: 1px solid var(--line); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -76,12 +76,8 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
     .card h3 { color: #fff; margin-bottom: 0.5rem; font-size: 1.1rem; }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .card ul { list-style: none; margin-top: 0.5rem; }
-    .card li { padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
-    form { display: grid; gap: 1rem; max-width: 600px; }
-    input, textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--txt); font-family: inherit; font-size: 0.95rem; }
-    input:focus, textarea:focus { outline: none; border-color: var(--red-hi); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
     footer { text-align: center; padding: 2.5rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
@@ -93,9 +89,6 @@
       <ul class="links" onclick="closeMenu()">
         <li><a href="about.html">About</a></li>
         <li><a href="#shows">Shows</a></li>
-        <li><a href="#setlist">Setlist</a></li>
-        <li><a href="#press">Press Kit</a></li>
-        <li><a href="#book">Book Us</a></li>
       </ul>
     </div>
   </header>
@@ -107,41 +100,17 @@
     <h1>SIX ON FRIDAY</h1>
     <div class="sub">THE BAND</div>
     <p>High-energy 80s, 90s, and 2000s pop-rock party anthems built to keep dance floors packed all night.</p>
-    <a href="#book" class="btn">Book Six on Friday</a>
+    <a href="#shows" class="btn">See Upcoming Shows</a>
   </main>
-
-  <section id="about" class="reveal">
-    <h2>About the Band</h2>
-    <p style="color:var(--muted);max-width:750px;">Six on Friday brings together classic arena-rock hooks, 90s sing-alongs, and upbeat 2000s/2010s pop-rock hits. From neighborhood festivals and private events to packed local venues, we deliver a tight, crowd-driven show from the first downbeat to the encore.</p>
-  </section>
 
   <section id="shows" class="reveal">
     <h2>Upcoming Shows</h2>
-    <div class="grid"><div class="card"><h3>Date &amp; Venue TBA</h3><p>Check back soon for our next live dates—or contact us below to book your venue or private event.</p></div></div>
-  </section>
-
-  <section id="setlist" class="reveal">
-    <h2>Sample Setlist</h2>
     <div class="grid">
-      <div class="card"><h3>80s &amp; 90s Rock Classics</h3><ul><li>Don't Stop Believin' &ndash; Journey</li><li>Walk This Way &ndash; Aerosmith</li><li>Mr. Brightside &ndash; The Killers</li><li>Free Bird (Encore) &ndash; Lynyrd Skynyrd</li></ul></div>
-      <div class="card"><h3>2000s &amp; 2010s Pop-Rock</h3><ul><li>Shake It &ndash; Metro Station</li><li>Hot N Cold &ndash; Katy Perry</li><li>Still Into You &ndash; Paramore</li><li>Shut Up and Dance &ndash; WALK THE MOON</li></ul></div>
+      <div class="card">
+        <h3>Date &amp; Venue TBA</h3>
+        <p>Check back soon for our next live dates.</p>
+      </div>
     </div>
-  </section>
-
-  <section id="press" class="reveal">
-    <h2>Press Kit &amp; Media</h2>
-    <div class="card" style="max-width:520px;"><h3>Promoter &amp; Venue Assets</h3><p style="margin-bottom:1rem;">Download our transparent high-resolution logo for show flyers, digital marquees, and event listings.</p><a href="images/logo-6.png" download="Six-on-Friday-Logo.png" class="btn">Download High-Res PNG Logo</a></div>
-  </section>
-
-  <section id="book" class="reveal">
-    <h2>Book the Band</h2>
-    <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
-      <input type="text" name="name" placeholder="Your Name / Venue" required />
-      <input type="email" name="email" placeholder="Email Address" required />
-      <input type="text" name="event_date" placeholder="Event Date & Location" />
-      <textarea name="message" rows="4" placeholder="Tell us about your event, venue, or booking inquiry..." required></textarea>
-      <button type="submit" class="btn">Send Inquiry</button>
-    </form>
   </section>
 
   <footer>&copy; 2026 Six on Friday. All rights reserved.</footer>
