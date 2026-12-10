@@ -203,8 +203,6 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
         <li><a href="index.html#shows">Shows</a></li>
-        <li><a href="index.html#setlist">Setlist</a></li>
-        <li><a href="index.html#press">Press Kit</a></li>
         <li><a href="index.html#book">Book Us</a></li>
       </ul>
     </div>
@@ -213,7 +211,7 @@
   <div class="band-hero">
     <section>
       <h1>About Us</h1>
-      <p class="lead">Six on Friday is a five-member cover band from Northwest Chicagoland that covers pop-rock hits from the 80s, 90s, and 2000s. Our setlist features crowd-pleasers from artists like Queen,The Killers, Sublime, No Doubt, Fall Out Boy, and Paramore.</p>
+      <p class="lead">Six on Friday is a five-member cover band from Northwest Chicagoland that covers pop-rock hits from the 80s, 90s, and 2000s. Our setlist features crowd-pleasers from artists like Queen, The Killers, Sublime, No Doubt, Fall Out Boy, and Paramore.</p>
       <p class="lead">Originally formed as a student band at El Rey Music Center in 2016, we decided to stick together and play for different audiences across Chicagoland. Six on Friday has gone on to perform at local bars, festivals, and private events including Palatine Street Fest, Palatine Jaycees Hometown Fest, Buffalo Grove Days, Durty Nellie's, Firewater Saloon, and a whole lot more!</p>
     </section>
   </div>
@@ -284,13 +282,14 @@
     let activeCard = null;
     let activeImg = null;
     let flyer = null;
+    let isClosing = false;
 
     document.querySelectorAll('.member-card').forEach(card => {
       card.addEventListener('click', () => openMember(card));
     });
 
     function openMember(card) {
-      if (flyer) return;
+      if (flyer || isClosing) return;
       activeCard = card;
       activeImg = card.querySelector('img');
 
@@ -317,6 +316,7 @@
 
       const dest = photoSlot.getBoundingClientRect();
       requestAnimationFrame(() => {
+        if (!flyer) return;
         flyer.style.top = dest.top + 'px';
         flyer.style.left = dest.left + 'px';
         flyer.style.width = dest.width + 'px';
@@ -326,23 +326,33 @@
     }
 
     function closeMember() {
-      if (!flyer || !activeImg) return;
-      const back = activeImg.getBoundingClientRect();
+      if (!flyer || !activeImg || isClosing) return;
+      isClosing = true;
+
+      const currentFlyer = flyer;
+      const currentImg = activeImg;
+      const back = currentImg.getBoundingClientRect();
       const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
 
       overlay.classList.remove('open');
-      flyer.style.top = back.top + 'px';
-      flyer.style.left = back.left + 'px';
-      flyer.style.width = back.width + 'px';
-      flyer.style.height = back.height + 'px';
-      flyer.style.transform = `rotate(${rot})`;
+      currentFlyer.style.top = back.top + 'px';
+      currentFlyer.style.left = back.left + 'px';
+      currentFlyer.style.width = back.width + 'px';
+      currentFlyer.style.height = back.height + 'px';
+      currentFlyer.style.transform = `rotate(${rot})`;
 
+      let cleaned = false;
       const done = () => {
-        if (flyer) { flyer.remove(); flyer = null; }
-        if (activeImg) { activeImg.style.visibility = 'visible'; activeImg = null; }
+        if (cleaned) return;
+        cleaned = true;
+        currentFlyer.remove();
+        currentImg.style.visibility = 'visible';
+        flyer = null;
+        activeImg = null;
         activeCard = null;
+        isClosing = false;
       };
-      flyer.addEventListener('transitionend', done, { once: true });
+      currentFlyer.addEventListener('transitionend', done, { once: true });
       setTimeout(done, 420);
     }
 
