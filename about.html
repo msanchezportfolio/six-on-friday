@@ -130,8 +130,9 @@
       grid-template-columns: 330px 1fr;
       gap: 2.25rem;
       align-items: center;
+      pointer-events: none;
     }
-    .photo-slot { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+    .photo-slot { position: relative; width: 100%; aspect-ratio: 4 / 5; pointer-events: none; }
 
     .bio-panel {
       position: relative;
@@ -140,6 +141,7 @@
       border-radius: 12px;
       padding: 2rem;
       opacity: 0;
+      pointer-events: auto;
       transform: translateX(18px);
       transition: opacity 0.32s ease 0.1s, transform 0.32s ease 0.1s;
     }
@@ -310,6 +312,7 @@
       flyer.style.width = start.width + 'px';
       flyer.style.height = start.height + 'px';
       flyer.style.transform = `rotate(${rot})`;
+      flyer.style.pointerEvents = 'auto';
       document.body.appendChild(flyer);
 
       activeImg.style.visibility = 'hidden';
@@ -330,6 +333,7 @@
       const back = activeImg.getBoundingClientRect();
       const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
 
+      flyer.style.pointerEvents = 'none';
       overlay.classList.remove('open');
       flyer.style.top = back.top + 'px';
       flyer.style.left = back.left + 'px';
