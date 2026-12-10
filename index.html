@@ -79,14 +79,15 @@
     .card h3 { color: #fff; margin-bottom: 0.5rem; font-size: 1.1rem; }
     .card p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Booking Form & In-Page Confirmation */
-    form { display: grid; gap: 1rem; max-width: 600px; }
+    /* Full-Width Booking Form & In-Page Confirmation */
+    form { display: grid; gap: 1rem; width: 100%; }
     input, textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--txt); font-family: inherit; font-size: 0.95rem; }
+    textarea { resize: none; }
     input:focus, textarea:focus { outline: none; border-color: var(--red-hi); }
 
     .form-status {
       display: none;
-      max-width: 600px;
+      width: 100%;
       margin-top: 1rem;
       padding: 1.1rem 1.25rem;
       border-radius: 8px;
@@ -153,7 +154,7 @@
       <input type="text" name="name" placeholder="Your Name / Venue" required />
       <input type="email" name="email" placeholder="Email Address" required />
       <input type="text" name="event_date" placeholder="Event Date & Location" />
-      <textarea name="message" rows="4" placeholder="Tell us about your event, venue, or booking inquiry..." required></textarea>
+      <textarea name="message" rows="5" placeholder="Tell us about your event, venue, or booking inquiry..." required></textarea>
       <button type="submit" id="submit-btn" class="btn">Send Inquiry</button>
     </form>
     <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
