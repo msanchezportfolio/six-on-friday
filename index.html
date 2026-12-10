@@ -14,7 +14,7 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; }
 
-    /* Sticky Frosted Header (pseudo-element keeps dropdown blur working on mobile) */
+    /* Sticky Frosted Header */
     header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
     header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
@@ -52,7 +52,7 @@
         transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.32s ease, visibility 0.32s ease;
       }
       .links.open { max-height: 320px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
-      .links li a { display: block; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
     }
 
