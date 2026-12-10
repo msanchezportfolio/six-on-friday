@@ -56,11 +56,37 @@
       .links li:last-child a { border-bottom: none; }
     }
 
-    /* Hero & Interactive Logo Burst */
+    /* Hero, Entrance Trace & Interactive Logo Burst */
     .hero { text-align: center; padding: 5.5rem 1.5rem 4.5rem; background: radial-gradient(circle at top, rgba(158,11,15,0.22), transparent 65%); }
     .logo-wrap { position: relative; display: inline-block; margin-bottom: 1.25rem; }
-    #hero-logo { height: 150px; width: auto; display: block; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    #hero-logo { height: 150px; width: auto; display: block; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease; }
+    #hero-logo.tracing { opacity: 0; }
     #hero-logo.pop { transform: scale(1.12); }
+
+    .trace-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+      transition: opacity 0.35s ease;
+    }
+    .trace-overlay.fade-out { opacity: 0; }
+    .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
+      fill: none !important;
+      stroke: #ffffff !important;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      animation: drawTrace 0.65s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+    @keyframes drawTrace {
+      to { stroke-dashoffset: 0; }
+    }
+
     .mini-logo { position: absolute; width: 22px; height: auto; left: 50%; top: 50%; pointer-events: none; user-select: none; z-index: 10; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5)); }
     .hero h1 { font-family: 'Graduate', serif; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0.08em; margin-bottom: 0.25rem; }
     .sub { font-family: 'Graduate', serif; font-size: 1rem; letter-spacing: 0.28em; color: var(--muted); margin-bottom: 1.5rem; }
@@ -171,6 +197,41 @@
 
     const heroLogo = document.getElementById('hero-logo');
     const logoWrap = document.getElementById('logo-wrap');
+
+    /* Split-Second White Vector Line Trace on First Visit */
+    (async function runLogoTrace() {
+      if (sessionStorage.getItem('sof_logo_traced')) return;
+      sessionStorage.setItem('sof_logo_traced', '1');
+      heroLogo.classList.add('tracing');
+
+      try {
+        const res = await fetch('images/logo-6.svg');
+        const svgText = await res.text();
+        const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+        const srcSvg = doc.querySelector('svg');
+        if (!srcSvg) throw new Error('No SVG found');
+
+        const traceSvg = srcSvg.cloneNode(true);
+        traceSvg.removeAttribute('width');
+        traceSvg.removeAttribute('height');
+        traceSvg.classList.add('trace-overlay');
+        logoWrap.appendChild(traceSvg);
+
+        traceSvg.querySelectorAll('path, rect, circle, polygon, ellipse').forEach(el => {
+          const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600;
+          el.style.strokeDasharray = len;
+          el.style.strokeDashoffset = len;
+        });
+
+        setTimeout(() => heroLogo.classList.remove('tracing'), 260);
+        setTimeout(() => traceSvg.classList.add('fade-out'), 620);
+        setTimeout(() => traceSvg.remove(), 1000);
+      } catch (err) {
+        heroLogo.classList.remove('tracing');
+      }
+    })();
+
+    /* Tap-to-Burst Mini Logos */
     heroLogo.addEventListener('click', () => {
       heroLogo.classList.remove('pop');
       void heroLogo.offsetWidth;
