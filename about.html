@@ -56,16 +56,26 @@
     .lead { color: var(--muted); font-size: 1.05rem; max-width: 780px; margin-bottom: 1rem; }
     .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
 
-    /* Scattered 5-Member Photo Stage (Desktop) */
+    /* Scattered 5-Member Photo Stage with Ambient Red Glow */
     .scatter-stage { position: relative; height: 590px; width: 100%; margin-top: 1rem; }
+    .scatter-stage::before {
+      content: "";
+      position: absolute;
+      inset: 6% 8%;
+      background: radial-gradient(ellipse at center, rgba(158,11,15,0.32) 0%, rgba(196,18,23,0.12) 45%, transparent 74%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+    }
     .member-card {
       position: absolute;
+      z-index: 1;
       width: 215px;
       background: #1c1c22;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(196,18,23,0.28);
       border-radius: 10px;
       padding: 0.65rem 0.65rem 0.85rem;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6), 0 0 28px rgba(158,11,15,0.32);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -75,7 +85,7 @@
     .member-card:hover {
       transform: rotate(0deg) scale(1.05);
       border-color: var(--red-hi);
-      box-shadow: 0 18px 40px rgba(158,11,15,0.35);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 42px rgba(196,18,23,0.58);
       z-index: 20;
     }
     .member-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; background: #111115; }
@@ -91,8 +101,9 @@
 
     /* Staggered Collage Grid on Mobile */
     @media (max-width: 768px) {
-      .scatter-stage { position: static; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; padding: 0.5rem 0; }
-      .member-card { position: static; width: 100%; }
+      .scatter-stage { position: relative; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; padding: 0.5rem 0; }
+      .scatter-stage::before { inset: 4% 2%; }
+      .member-card { position: relative; width: 100%; }
       .m5 { grid-column: 1 / -1; max-width: 210px; justify-self: center; }
     }
 
@@ -168,8 +179,8 @@
       z-index: 2010;
       object-fit: cover;
       border-radius: 10px;
-      border: 2px solid rgba(255,255,255,0.18);
-      box-shadow: 0 22px 50px rgba(0,0,0,0.75);
+      border: 2px solid rgba(196,18,23,0.45);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.75), 0 0 45px rgba(158,11,15,0.48);
       pointer-events: none;
       transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1), left 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -214,32 +225,32 @@
     <p class="hint">Tap any photo to zoom in and read their bio.</p>
 
     <div class="scatter-stage">
-      <div class="member-card m1" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Add Member One's bio here—favorite songs to perform live, musical influences, and what they bring to the stage.">
-        <img src="images/lucy-bio.jpg" alt="Member One" />
+      <div class="member-card m1" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Add Lucy's bio here—favorite songs to perform live, musical influences, and what she brings to the stage.">
+        <img src="images/lucy-bio.jpg" alt="Lucy Bullock" />
         <div class="member-label">Lucy</div>
         <div class="member-role">Lead Vocals</div>
       </div>
 
-      <div class="member-card m2" data-name="Matthew Sanchez" data-role="Keyboard" data-bio="Add Member Two's bio here—gear highlights, favorite 80s/90s guitar solos, and band backstory.">
-        <img src="images/matthew-bio.jpg" alt="Member Two" />
+      <div class="member-card m2" data-name="Matthew Sanchez" data-role="Keyboard" data-bio="Add Matthew's bio here—synth hooks, favorite 80s/90s tracks, and band backstory.">
+        <img src="images/matthew-bio.jpg" alt="Matthew Sanchez" />
         <div class="member-label">Matthew</div>
         <div class="member-role">Keyboard</div>
       </div>
 
-      <div class="member-card m3" data-name="Nathan McKann" data-role="Lead Guitar &amp; Keys" data-bio="Add Member Three's bio here—synth hooks, harmony parts, and favorite crowd sing-alongs.">
-        <img src="images/nathan-bio.jpg" alt="Member Three" />
+      <div class="member-card m3" data-name="Nathan McKann" data-role="Lead Guitar" data-bio="Add Nathan's bio here—gear highlights, favorite solos, and crowd sing-alongs.">
+        <img src="images/nathan-bio.jpg" alt="Nathan McKann" />
         <div class="member-label">Nathan</div>
         <div class="member-role">Lead Guitar</div>
       </div>
 
-      <div class="member-card m4" data-name="Zach Olbur" data-role="Bass Guitar" data-bio="Add Member Four's bio here—holding down the low end from classic rock grooves to 2000s pop-punk basslines.">
-        <img src="images/logo-6.svg" alt="Member Four" />
+      <div class="member-card m4" data-name="Zach Olbur" data-role="Bass" data-bio="Add Zach's bio here—holding down the low end from classic rock grooves to 2000s pop-punk basslines.">
+        <img src="images/logo-6.svg" alt="Zach Olbur" />
         <div class="member-label">Zach</div>
         <div class="member-role">Bass</div>
       </div>
 
-      <div class="member-card m5" data-name="JD Corso" data-role="Drums" data-bio="Add Member Five's bio here—keeping the tempo locked in and driving every dance-floor anthem.">
-        <img src="images/jd-bio.jpg" alt="Member Five" />
+      <div class="member-card m5" data-name="JD Corso" data-role="Drums" data-bio="Add JD's bio here—keeping the tempo locked in and driving every dance-floor anthem.">
+        <img src="images/jd-bio.jpg" alt="JD Corso" />
         <div class="member-label">JD</div>
         <div class="member-role">Drums</div>
       </div>
