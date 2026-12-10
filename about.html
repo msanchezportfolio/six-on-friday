@@ -118,8 +118,6 @@
       padding: 1.5rem;
       opacity: 0;
       pointer-events: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
       transition: opacity 0.32s ease;
     }
     .overlay.open { opacity: 1; pointer-events: auto; }
@@ -132,9 +130,8 @@
       grid-template-columns: 330px 1fr;
       gap: 2.25rem;
       align-items: center;
-      pointer-events: none;
     }
-    .photo-slot { position: relative; width: 100%; aspect-ratio: 4 / 5; pointer-events: none; }
+    .photo-slot { position: relative; width: 100%; aspect-ratio: 4 / 5; }
 
     .bio-panel {
       position: relative;
@@ -143,8 +140,6 @@
       border-radius: 12px;
       padding: 2rem;
       opacity: 0;
-      cursor: default;
-      pointer-events: auto;
       transform: translateX(18px);
       transition: opacity 0.32s ease 0.1s, transform 0.32s ease 0.1s;
     }
@@ -183,7 +178,6 @@
       border-radius: 10px;
       border: 2px solid rgba(255,255,255,0.18);
       box-shadow: 0 22px 50px rgba(0,0,0,0.75);
-      cursor: default;
       pointer-events: none;
       transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1), left 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -262,7 +256,7 @@
   </section>
 
   <!-- Expand / Retreat Member Modal -->
-  <div class="overlay" id="overlay">
+  <div class="overlay" id="overlay" onclick="if(event.target === this) closeMember()">
     <div class="modal-box">
       <div class="photo-slot" id="photo-slot"></div>
       <div class="bio-panel">
@@ -295,10 +289,6 @@
       card.addEventListener('click', () => openMember(card));
     });
 
-    overlay.addEventListener('click', e => {
-      if (!e.target.closest('.bio-panel, .flying-photo')) closeMember();
-    });
-
     function openMember(card) {
       if (flyer) return;
       activeCard = card;
@@ -320,7 +310,6 @@
       flyer.style.width = start.width + 'px';
       flyer.style.height = start.height + 'px';
       flyer.style.transform = `rotate(${rot})`;
-      flyer.style.pointerEvents = 'auto';
       document.body.appendChild(flyer);
 
       activeImg.style.visibility = 'hidden';
@@ -341,7 +330,6 @@
       const back = activeImg.getBoundingClientRect();
       const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
 
-      flyer.style.pointerEvents = 'none';
       overlay.classList.remove('open');
       flyer.style.top = back.top + 'px';
       flyer.style.left = back.left + 'px';
