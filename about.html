@@ -182,8 +182,9 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 2.5rem;
+      width: 100%;
       max-width: 820px;
-      margin-top: 0.85rem;
+      margin: 0.85rem auto 0;
       border-top: 1px solid var(--line);
       cursor: default;
       user-select: text;
@@ -216,7 +217,9 @@
       }
     }
     .stages-more {
-      margin-top: 0.95rem;
+      max-width: 820px;
+      margin: 0.95rem auto 0;
+      text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -403,15 +406,16 @@
 
   <section class="reveal stages-section" style="border-bottom: none;">
     <h2>Previous Stages</h2>
-    <p class="lead">A few of the festivals, local bars, and private events Six on Friday has played across Chicagoland:</p>
 
     <ul class="stage-list">
       <li><span class="stage-name">Palatine Street Fest</span><span class="stage-meta">Palatine, IL</span></li>
       <li><span class="stage-name">Palatine Jaycees Hometown Fest</span><span class="stage-meta">Palatine, IL</span></li>
       <li><span class="stage-name">Buffalo Grove Days</span><span class="stage-meta">Buffalo Grove, IL</span></li>
+      <li><span class="stage-name">Schaumburg Septemberfest</span><span class="stage-meta">Schaumburg, IL</span></li>
+      <li><span class="stage-name">Mount Prospect Block Party</span><span class="stage-meta">Mount Prospect, IL</span></li>
+      <li><span class="stage-name">National Night Out</span><span class="stage-meta">Mount Prospect, IL</span></li>
       <li><span class="stage-name">Durty Nellie's</span><span class="stage-meta">Palatine, IL</span></li>
       <li><span class="stage-name">Jimmy D's</span><span class="stage-meta">Arlington Heights, IL</span></li>
-      <li><span class="stage-name">Arlington Ale House</span><span class="stage-meta">Arlington Heights, IL</span></li>
       <li><span class="stage-name">Firewater Saloon</span><span class="stage-meta">Edison Park, Chicago</span></li>
       <li><span class="stage-name">Private Events &amp; Local Bars</span><span class="stage-meta">Northwest Chicagoland</span></li>
     </ul>
