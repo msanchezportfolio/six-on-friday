@@ -162,12 +162,12 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition:
-        width 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.55s ease,
-        background-color 0.55s ease,
-        box-shadow 0.78s ease,
+        width 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.55s ease 0.55s,
+        background-color 0.6s ease,
+        box-shadow 0.88s ease,
         transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .logo-wrap.unfolded {
@@ -183,6 +183,34 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
+    /* White Rectangle Outline Trace as Frame Grows */
+    .frame-trace-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
+      transition: opacity 0.45s ease;
+    }
+    .frame-trace-svg.fade-out { opacity: 0; }
+    .frame-trace-svg rect {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawFrameTrace 0.92s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+    @keyframes drawFrameTrace {
+      to { stroke-dashoffset: 0; }
+    }
+
     /* Cycling Band Photos Layer */
     .band-slides {
       position: absolute;
@@ -190,7 +218,7 @@
       border-radius: inherit;
       overflow: hidden;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.7s ease 0.2s;
     }
     .logo-wrap.unfolded .band-slides { opacity: 1; }
     .band-slides img {
@@ -207,7 +235,6 @@
       opacity: 1;
       transform: scale(1);
     }
-    /* Subtle bottom vignette & dot indicators inside the unfolded frame */
     .band-slides::after {
       content: "";
       position: absolute;
@@ -225,7 +252,7 @@
       display: flex;
       gap: 6px;
       opacity: 0;
-      transition: opacity 0.4s ease 0.35s;
+      transition: opacity 0.4s ease 0.45s;
     }
     .logo-wrap.unfolded .slide-dots { opacity: 1; }
     .slide-dots span {
@@ -251,7 +278,7 @@
       z-index: 4;
       pointer-events: none;
       filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55));
-      transition: opacity 0.42s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #hero-logo.tracing { opacity: 0; }
     .logo-wrap.unfolded #hero-logo {
@@ -259,6 +286,7 @@
       transform: translate(-50%, -50%) scale(1.18);
     }
 
+    /* Slower 1.05s White Vector Line Trace on the 6 Logo */
     .trace-overlay {
       position: absolute;
       inset: 0;
@@ -268,7 +296,7 @@
       pointer-events: none;
       overflow: visible;
       filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
-      transition: opacity 0.35s ease;
+      transition: opacity 0.42s ease;
     }
     .trace-overlay.fade-out { opacity: 0; }
     .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
@@ -278,7 +306,7 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
-      animation: drawTrace 0.65s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+      animation: drawTrace 1.05s cubic-bezier(0.35, 0, 0.25, 1) forwards;
     }
     @keyframes drawTrace {
       to { stroke-dashoffset: 0; }
@@ -460,15 +488,38 @@
       }, 4200);
     }
 
-    function unfoldStage() {
+    function traceGrowingFrame() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.classList.add('frame-trace-svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('preserveAspectRatio', 'none');
+
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', '0.5');
+      rect.setAttribute('y', '0.5');
+      rect.setAttribute('width', '99');
+      rect.setAttribute('height', '99');
+      rect.setAttribute('rx', '2.5');
+      rect.setAttribute('pathLength', '100');
+
+      svg.appendChild(rect);
+      logoWrap.appendChild(svg);
+
+      setTimeout(() => svg.classList.add('fade-out'), 900);
+      setTimeout(() => svg.remove(), 1400);
+    }
+
+    function unfoldStage(withFrameTrace = false) {
+      if (withFrameTrace) traceGrowingFrame();
       logoWrap.classList.add('unfolded');
       startCycling();
     }
 
-    /* Split-Second White Vector Line Trace -> Unfold Into Cycling Band Photos */
+    /* Slower White Vector Line Trace on 6 -> Unfold With White Frame Trace -> Cycling Band Photos */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
-        unfoldStage();
+        unfoldStage(false);
         return;
       }
       sessionStorage.setItem('sof_logo_traced', '1');
@@ -493,15 +544,15 @@
           el.style.strokeDashoffset = len;
         });
 
-        setTimeout(() => heroLogo.classList.remove('tracing'), 260);
-        setTimeout(() => traceSvg.classList.add('fade-out'), 620);
+        setTimeout(() => heroLogo.classList.remove('tracing'), 450);
+        setTimeout(() => traceSvg.classList.add('fade-out'), 1020);
         setTimeout(() => {
           traceSvg.remove();
-          unfoldStage();
-        }, 950);
+          unfoldStage(true);
+        }, 1450);
       } catch (err) {
         heroLogo.classList.remove('tracing');
-        unfoldStage();
+        unfoldStage(true);
       }
     })();
 
