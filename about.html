@@ -26,9 +26,8 @@
     header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
     header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--txt); }
-    .brand img { height: 44px; width: auto; }
-    .brand span { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.06em; }
+    .brand { display: flex; align-items: center; text-decoration: none; color: var(--txt); }
+    .brand img { height: 50px; width: auto; display: block; }
     .links { display: flex; gap: 1.75rem; list-style: none; }
     .links a { color: var(--txt); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s; }
     .links a:hover, .links a.active { color: var(--red-hi); }
@@ -47,8 +46,23 @@
       .links li:last-child a { border-bottom: none; }
     }
 
-    /* Sections */
-    .band-hero { background: radial-gradient(circle at top, rgba(158,11,15,0.2), transparent 65%); }
+    /* Sections & Fade-In Red Glows */
+    .band-hero { position: relative; overflow: hidden; }
+    .band-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(158,11,15,0.2), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      animation: glowFadeIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .band-hero > section { position: relative; z-index: 1; }
+    @keyframes glowFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     section { max-width: 1060px; margin: 0 auto; padding: 4.25rem 1.5rem; border-bottom: 1px solid var(--line); }
     h1, h2 { font-family: var(--display); letter-spacing: 0.05em; border-left: 4px solid var(--red); padding-left: 0.85rem; margin-bottom: 1.35rem; }
     h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
@@ -64,7 +78,9 @@
       inset: 5% 6%;
       background: radial-gradient(ellipse at center, rgba(158,11,15,0.34) 0%, rgba(196,18,23,0.14) 48%, transparent 75%);
       filter: blur(26px);
+      opacity: 0;
       pointer-events: none;
+      animation: glowFadeIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
     .member-card {
       position: absolute;
@@ -213,7 +229,7 @@
 <body>
   <header>
     <div class="nav">
-      <a href="index.html" class="brand"><img src="images/logo-6.svg" alt="Six on Friday Logo" /><span>SIX ON FRIDAY</span></a>
+      <a href="index.html" class="brand"><img src="images/Six on Friday Full Logo-Web.svg" alt="Six on Friday" /></a>
       <button class="toggle" aria-label="Toggle Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       <ul class="links" onclick="closeMenu()">
         <li><a href="index.html">Home</a></li>
