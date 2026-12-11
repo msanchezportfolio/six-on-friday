@@ -523,7 +523,7 @@
       startCycling();
     }
 
-    /* Slower White Vector Line Trace on 6 -> Unfold With White Frame Trace -> Cycling Band Photos */
+    /* Brief Pause While Page Paints -> White Vector Line Trace on 6 -> Unfold With White Frame Trace */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
         unfoldStage(false);
@@ -543,13 +543,20 @@
         traceSvg.removeAttribute('width');
         traceSvg.removeAttribute('height');
         traceSvg.classList.add('trace-overlay');
-        logoWrap.appendChild(traceSvg);
 
         traceSvg.querySelectorAll('path, rect, circle, polygon, ellipse').forEach(el => {
           const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600;
           el.style.strokeDasharray = len;
           el.style.strokeDashoffset = len;
         });
+
+        /* Wait for full page load + ~220ms pause before starting the trace so the opening stroke isn't missed */
+        if (document.readyState !== 'complete') {
+          await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+        }
+        await new Promise(resolve => setTimeout(resolve, 220));
+
+        logoWrap.appendChild(traceSvg);
 
         setTimeout(() => heroLogo.classList.remove('tracing'), 450);
         setTimeout(() => traceSvg.classList.add('fade-out'), 1020);
