@@ -55,8 +55,24 @@
       .links li:last-child a { border-bottom: none; }
     }
 
-    /* Hero, Entrance Trace & Interactive Logo Burst */
-    .hero { text-align: center; padding: 5.5rem 1.5rem 4.5rem; background: radial-gradient(circle at top, rgba(158,11,15,0.22), transparent 65%); }
+    /* Hero with Fade-In Stage Glow, Entrance Trace & Interactive Logo Burst */
+    .hero { position: relative; text-align: center; padding: 5.5rem 1.5rem 4.5rem; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(158,11,15,0.26), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      animation: glowFadeIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    @keyframes glowFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     .logo-wrap { position: relative; display: inline-block; margin-bottom: 1.25rem; }
     #hero-logo { height: 150px; width: auto; display: block; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease; }
     #hero-logo.tracing { opacity: 0; }
