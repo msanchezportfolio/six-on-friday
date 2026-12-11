@@ -23,7 +23,7 @@
       --red: #9e0b0f;
       --red-hi: #c41217;
       --txt: #f4f4f6;
-      --muted: #c8c8d0; /* was #a8a8b3 — nudged closer to white */
+      --muted: #c8c8d0;
       --line: rgba(255,255,255,0.08);
       --display: 'Debute', 'Chakra Petch', sans-serif;
     }
@@ -51,35 +51,35 @@
     .stage-lights span {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
+      filter: blur(95px);
     }
     .light-blue {
-      width: 520px;
-      height: 520px;
+      width: 540px;
+      height: 540px;
       top: -60px;
-      left: -110px;
-      background: radial-gradient(circle, rgba(56, 130, 246, 0.24), transparent 70%);
+      left: -100px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 68%);
     }
     .light-purple {
-      width: 560px;
-      height: 560px;
-      top: 140px;
-      right: -130px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.22), transparent 70%);
+      width: 580px;
+      height: 580px;
+      top: 130px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.34), transparent 68%);
     }
     .light-yellow {
-      width: 480px;
-      height: 480px;
-      top: 52%;
-      left: 12%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.14), transparent 70%);
-    }
-    .light-blue-low {
       width: 500px;
       height: 500px;
+      top: 50%;
+      left: 10%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 68%);
+    }
+    .light-blue-low {
+      width: 520px;
+      height: 520px;
       bottom: -80px;
-      right: 10%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 70%);
+      right: 8%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 68%);
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
@@ -123,20 +123,20 @@
       .links.open { max-height: 320px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
       .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
-      .stage-lights span { width: 320px; height: 320px; filter: blur(85px); }
+      .stage-lights span { width: 340px; height: 340px; filter: blur(75px); }
     }
 
     /* Hero with Multi-Color Stage Glow & Unfolding Photo Frame */
-    .hero { position: relative; text-align: center; padding: 3.5rem 1.5rem 4rem; overflow: hidden; }
+    .hero { position: relative; text-align: center; padding: 3.5rem 1.25rem 4rem; overflow: hidden; }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 24%, rgba(158, 11, 15, 0.22), transparent 56%),
-        radial-gradient(circle at 26% 30%, rgba(59, 130, 246, 0.17), transparent 54%),
-        radial-gradient(circle at 74% 28%, rgba(168, 85, 247, 0.17), transparent 54%),
-        radial-gradient(circle at 50% 66%, rgba(250, 204, 21, 0.12), transparent 58%);
+        radial-gradient(circle at 50% 24%, rgba(196, 18, 23, 0.30), transparent 56%),
+        radial-gradient(circle at 24% 28%, rgba(59, 130, 246, 0.26), transparent 54%),
+        radial-gradient(circle at 76% 28%, rgba(168, 85, 247, 0.26), transparent 54%),
+        radial-gradient(circle at 50% 66%, rgba(250, 204, 21, 0.18), transparent 58%);
       opacity: 0;
       pointer-events: none;
       z-index: 0;
@@ -151,7 +151,9 @@
     /* Unfolding Stage: Starts Compact Around the 6 Logo, Unfolds into 16:9 Photo Frame */
     .logo-wrap {
       position: relative;
+      display: block;
       width: 150px;
+      max-width: 100%;
       height: 150px;
       margin: 0 auto 1.35rem;
       border-radius: 24px;
@@ -171,15 +173,15 @@
         transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .logo-wrap.unfolded {
-      width: min(640px, 92vw);
+      width: min(640px, 100%);
       height: min(360px, 52vw);
       border-radius: 14px;
       border-color: rgba(255, 255, 255, 0.16);
       background: rgba(24, 24, 29, 0.85);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 38px rgba(158, 11, 15, 0.25),
-        0 0 48px rgba(59, 130, 246, 0.14);
+        0 0 38px rgba(158, 11, 15, 0.28),
+        0 0 48px rgba(59, 130, 246, 0.18);
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
