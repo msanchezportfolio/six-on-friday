@@ -163,9 +163,9 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition:
-        border-color 0.65s ease 0.25s,
-        background-color 0.65s ease,
-        box-shadow 0.88s ease,
+        border-color 0.7s ease 0.2s,
+        background-color 0.7s ease,
+        box-shadow 0.9s ease,
         transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .logo-wrap.unfolded {
@@ -178,41 +178,86 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
-    /* Subtle Red Glow Trace Around the Rectangle Frame */
-    .frame-trace-svg {
+    /* Backlit Stage-Light Orbs Sweeping Behind the Rectangle Perimeter */
+    .frame-backglow {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 6;
+      inset: -26px;
+      z-index: 1;
       pointer-events: none;
-      overflow: visible;
-      filter:
-        blur(1.2px)
-        drop-shadow(0 0 12px rgba(196, 18, 23, 0.7))
-        drop-shadow(0 0 26px rgba(158, 11, 15, 0.45));
-      transition: opacity 0.65s ease;
+      opacity: 0;
+      transition: opacity 0.45s ease;
     }
-    .frame-trace-svg.fade-out { opacity: 0; }
-    .frame-trace-svg rect {
-      fill: none;
-      stroke: rgba(220, 38, 38, 0.55);
-      stroke-width: 1.5px;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-      animation: drawFrameTrace 0.95s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    .logo-wrap.glowing .frame-backglow {
+      opacity: 1;
     }
-    @keyframes drawFrameTrace {
-      to { stroke-dashoffset: 0; }
+    .logo-wrap.unfolded .frame-backglow {
+      opacity: 0.75;
+    }
+    .glow-spot {
+      position: absolute;
+      width: 240px;
+      height: 150px;
+      border-radius: 50%;
+      filter: blur(34px);
+      transform: translate(-50%, -50%);
+      opacity: 0;
+    }
+    .glow-spot.red {
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.82) 0%, rgba(158, 11, 15, 0.35) 55%, transparent 75%);
+    }
+    .glow-spot.blue {
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.72) 0%, rgba(99, 102, 241, 0.3) 55%, transparent 75%);
+    }
+    .glow-spot.purple {
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.68) 0%, rgba(217, 70, 239, 0.26) 55%, transparent 75%);
+    }
+
+    /* Sweep Path 1: Top-Left -> Top-Right -> Bottom-Right -> Bottom-Left -> Settle Top-Left */
+    .logo-wrap.glowing .spot-a {
+      animation: orbitStageA 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+    }
+    /* Sweep Path 2 (Opposite Side): Bottom-Right -> Bottom-Left -> Top-Left -> Top-Right -> Settle Bottom-Right */
+    .logo-wrap.glowing .spot-b {
+      animation: orbitStageB 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+    }
+    /* Sweep Path 3 (Center-Top Accent): Top-Center -> Right Edge -> Bottom-Center -> Settle Top-Right */
+    .logo-wrap.glowing .spot-c {
+      animation: orbitStageC 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes orbitStageA {
+      0%   { top: 10%; left: 12%; opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+      18%  { opacity: 0.95; }
+      35%  { top: 8%;  left: 88%; transform: translate(-50%, -50%) scale(1.08); }
+      68%  { top: 92%; left: 88%; transform: translate(-50%, -50%) scale(1.0); }
+      88%  { top: 92%; left: 16%; opacity: 0.75; }
+      100% { top: 22%; left: 14%; opacity: 0.55; transform: translate(-50%, -50%) scale(1.15); }
+    }
+    @keyframes orbitStageB {
+      0%   { top: 90%; left: 88%; opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+      18%  { opacity: 0.9; }
+      35%  { top: 92%; left: 12%; transform: translate(-50%, -50%) scale(1.08); }
+      68%  { top: 8%;  left: 12%; transform: translate(-50%, -50%) scale(1.0); }
+      88%  { top: 8%;  left: 84%; opacity: 0.7; }
+      100% { top: 78%; left: 86%; opacity: 0.5; transform: translate(-50%, -50%) scale(1.15); }
+    }
+    @keyframes orbitStageC {
+      0%   { top: 6%;  left: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+      22%  { opacity: 0.85; }
+      50%  { top: 50%; left: 95%; transform: translate(-50%, -50%) scale(1.1); }
+      80%  { top: 94%; left: 50%; opacity: 0.65; }
+      100% { top: 18%; left: 84%; opacity: 0.45; transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    @media (max-width: 640px) {
+      .glow-spot { width: 150px; height: 95px; filter: blur(24px); }
     }
 
     /* Cycling Band Photos Layer */
     .band-slides {
       position: absolute;
       inset: 0;
+      z-index: 2;
       border-radius: inherit;
       overflow: hidden;
       opacity: 0;
@@ -394,6 +439,11 @@
 
   <main id="home" class="hero">
     <div class="logo-wrap" id="logo-wrap">
+      <div class="frame-backglow" aria-hidden="true">
+        <span class="glow-spot red spot-a"></span>
+        <span class="glow-spot blue spot-b"></span>
+        <span class="glow-spot purple spot-c"></span>
+      </div>
       <div class="band-slides" id="band-slides"></div>
       <div class="slide-dots" id="slide-dots"></div>
       <img id="hero-logo" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
@@ -495,35 +545,17 @@
       }, 4200);
     }
 
-    function traceGrowingFrame() {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.classList.add('frame-trace-svg');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.setAttribute('preserveAspectRatio', 'none');
-
-      const rect = document.createElementNS(svgNS, 'rect');
-      rect.setAttribute('x', '0.5');
-      rect.setAttribute('y', '0.5');
-      rect.setAttribute('width', '99');
-      rect.setAttribute('height', '99');
-      rect.setAttribute('rx', '2.5');
-      rect.setAttribute('pathLength', '100');
-
-      svg.appendChild(rect);
-      logoWrap.appendChild(svg);
-
-      setTimeout(() => svg.classList.add('fade-out'), 900);
-      setTimeout(() => svg.remove(), 1550);
-    }
-
-    function unfoldStage(withFrameTrace = false) {
-      if (withFrameTrace) traceGrowingFrame();
+    function unfoldStage(withBackglow = false) {
+      if (withBackglow) {
+        logoWrap.classList.add('glowing');
+      } else {
+        logoWrap.classList.add('glowing');
+      }
       logoWrap.classList.add('unfolded');
       startCycling();
     }
 
-    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Subtle Red Glow Frame & Photos */
+    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Backlit Stage Orbs Sweep Around Frame */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
         unfoldStage(false);
@@ -562,7 +594,7 @@
         setTimeout(() => heroLogo.classList.remove('tracing'), 160);
         setTimeout(() => traceSvg.classList.add('fade-out'), 900);
         setTimeout(() => traceSvg.remove(), 1350);
-        /* Let the full red 6 sit clearly visible before transitioning to the photo frame */
+        /* Sweep stage-light glows behind the rectangle as the photos fade in */
         setTimeout(() => unfoldStage(true), 1650);
       } catch (err) {
         heroLogo.classList.remove('tracing');
