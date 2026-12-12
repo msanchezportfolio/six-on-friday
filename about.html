@@ -183,41 +183,55 @@
       .m5 { grid-column: 1 / -1; max-width: 210px; justify-self: center; }
     }
 
-    /* Compact Single Centered Setlist Card */
-    .setlist-section { padding: 2.75rem 1.5rem; }
+    /* Compact Single-Card Two-Column Setlist */
+    .setlist-section { padding: 2.35rem 1.5rem; }
     .setlist-section .lead {
-      font-size: 0.96rem;
-      margin-bottom: 1.15rem;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
     }
     .set-card {
-      max-width: 540px;
+      max-width: 820px;
       margin: 0 auto;
       background: rgba(24, 24, 29, 0.85);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0.85rem 1.35rem;
+      padding: 0.7rem 1.35rem;
     }
     .set-card ul {
       list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.25rem;
     }
     .set-card li {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.75rem;
+      gap: 0.65rem;
       padding: 0.34rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem;
       color: var(--txt);
     }
-    .set-card li:last-child { border-bottom: none; }
+    /* Remove bottom border from the last two items (bottom row of 10 songs) */
+    .set-card li:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
     .set-card li span {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-align: right;
       white-space: nowrap;
+    }
+    @media (max-width: 680px) {
+      .set-card ul {
+        grid-template-columns: 1fr;
+      }
+      .set-card li:nth-last-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
     }
 
     /* Ultra-Compact Two-Column Unclickable Previous Stages List */
