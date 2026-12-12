@@ -178,7 +178,7 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
-    /* White Rectangle Outline Trace Around the Full Frame */
+    /* Subtle Red Glow Trace Around the Rectangle Frame */
     .frame-trace-svg {
       position: absolute;
       inset: 0;
@@ -187,20 +187,23 @@
       z-index: 6;
       pointer-events: none;
       overflow: visible;
-      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85));
-      transition: opacity 0.45s ease;
+      filter:
+        blur(1.2px)
+        drop-shadow(0 0 12px rgba(196, 18, 23, 0.7))
+        drop-shadow(0 0 26px rgba(158, 11, 15, 0.45));
+      transition: opacity 0.65s ease;
     }
     .frame-trace-svg.fade-out { opacity: 0; }
     .frame-trace-svg rect {
       fill: none;
-      stroke: #ffffff;
-      stroke-width: 2.2px;
+      stroke: rgba(220, 38, 38, 0.55);
+      stroke-width: 1.5px;
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
-      animation: drawFrameTrace 0.92s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+      animation: drawFrameTrace 0.95s cubic-bezier(0.35, 0, 0.25, 1) forwards;
     }
     @keyframes drawFrameTrace {
       to { stroke-dashoffset: 0; }
@@ -262,7 +265,7 @@
       transform: scale(1.2);
     }
 
-    /* Initial 6 Logo Scaled to Match the Full Rectangle Height */
+    /* Red 6 Emblem: Fades In Early While White Trace Is Still Drawing */
     #hero-logo {
       position: absolute;
       top: 50%;
@@ -293,7 +296,7 @@
       pointer-events: none;
       overflow: visible;
       filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
-      transition: opacity 0.42s ease;
+      transition: opacity 0.45s ease;
     }
     .trace-overlay.fade-out { opacity: 0; }
     .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
@@ -511,7 +514,7 @@
       logoWrap.appendChild(svg);
 
       setTimeout(() => svg.classList.add('fade-out'), 900);
-      setTimeout(() => svg.remove(), 1400);
+      setTimeout(() => svg.remove(), 1550);
     }
 
     function unfoldStage(withFrameTrace = false) {
@@ -520,7 +523,7 @@
       startCycling();
     }
 
-    /* Brief Pause While Page Paints -> White Vector Line Trace on Full-Scale 6 -> Frame Outline & Photos Fade In */
+    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Subtle Red Glow Frame & Photos */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
         unfoldStage(false);
@@ -547,7 +550,7 @@
           el.style.strokeDashoffset = len;
         });
 
-        /* Wait for full page load + ~220ms pause before starting the trace so the opening stroke isn't missed */
+        /* Wait for full page load + ~220ms pause before starting the trace */
         if (document.readyState !== 'complete') {
           await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
         }
@@ -555,12 +558,12 @@
 
         logoWrap.appendChild(traceSvg);
 
-        setTimeout(() => heroLogo.classList.remove('tracing'), 450);
-        setTimeout(() => traceSvg.classList.add('fade-out'), 1020);
-        setTimeout(() => {
-          traceSvg.remove();
-          unfoldStage(true);
-        }, 1450);
+        /* Reveal the red 6 early while the white outline is actively drawing */
+        setTimeout(() => heroLogo.classList.remove('tracing'), 160);
+        setTimeout(() => traceSvg.classList.add('fade-out'), 900);
+        setTimeout(() => traceSvg.remove(), 1350);
+        /* Let the full red 6 sit clearly visible before transitioning to the photo frame */
+        setTimeout(() => unfoldStage(true), 1650);
       } catch (err) {
         heroLogo.classList.remove('tracing');
         unfoldStage(true);
