@@ -75,7 +75,7 @@
       background: radial-gradient(circle, rgba(158, 11, 15, 0.24), transparent 68%);
     }
 
-    header, .epk-hero, section, footer { position: relative; z-index: 1; }
+    header, section, footer { position: relative; z-index: 1; }
 
     /* Sticky Frosted Header */
     header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
@@ -142,35 +142,6 @@
     h2 { font-size: 1.8rem; }
     .lead { color: var(--muted); font-size: 1.02rem; max-width: 780px; margin-bottom: 1.25rem; }
 
-    /* Quick Facts Strip */
-    .facts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    .fact-box {
-      background: rgba(24, 24, 29, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1.1rem 1.25rem;
-    }
-    .fact-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--red-hi);
-      margin-bottom: 0.25rem;
-    }
-    .fact-val {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--txt);
-    }
-
     /* Copyable Band Bio Card */
     .bio-box {
       background: rgba(24, 24, 29, 0.88);
@@ -226,19 +197,10 @@
       border-radius: 10px;
       padding: 1.35rem 1.5rem;
     }
-    .set-card h3 {
-      font-family: var(--display);
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--txt);
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--line);
-    }
     .set-card ul {
       list-style: none;
       display: grid;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .set-card li {
       display: flex;
@@ -253,10 +215,10 @@
       text-align: right;
     }
 
-    /* Press Photos & Logos Download Grid */
+    /* Logos Download Grid */
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.25rem;
     }
     .media-card {
@@ -274,7 +236,8 @@
       aspect-ratio: 16 / 10;
       border-radius: 6px;
       overflow: hidden;
-      background: #111115;
+      padding: 1.15rem;
+      background: #121216;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -282,15 +245,8 @@
     .media-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media-thumb.logo-contain {
-      padding: 1.15rem;
-      background: #121216;
-    }
-    .media-thumb.logo-contain img {
       object-fit: contain;
+      display: block;
     }
     .media-meta {
       display: flex;
@@ -396,35 +352,9 @@
     </div>
   </header>
 
-  <div class="epk-hero">
-    <section>
-      <h1 class="fade-up" style="--delay: 0.08s;">Electronic Press Kit</h1>
-      <p class="lead fade-up" style="--delay: 0.2s;">Promo bios, sample setlists, stage setup info, and downloadable photos and logos for venues, festival organizers, and private event coordinators.</p>
-
-      <div class="facts-grid fade-up" style="--delay: 0.34s;">
-        <div class="fact-box">
-          <div class="fact-label">Genre</div>
-          <div class="fact-val">80s, 90s &amp; 2000s Pop-Rock</div>
-        </div>
-        <div class="fact-box">
-          <div class="fact-label">Hometown</div>
-          <div class="fact-val">Northwest Chicagoland, IL</div>
-        </div>
-        <div class="fact-box">
-          <div class="fact-label">Lineup</div>
-          <div class="fact-val">5-Piece (Vocals, Keys, Guitar, Bass, Drums)</div>
-        </div>
-        <div class="fact-box">
-          <div class="fact-label">Formed</div>
-          <div class="fact-val">2016 &middot; 2017 IL Battle of the Bands Winners</div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section class="reveal">
-    <h2>Promo Bio</h2>
-    <div class="bio-box">
+  <section>
+    <h1 class="fade-up" style="--delay: 0.08s;">Press Kit</h1>
+    <div class="bio-box fade-up" style="--delay: 0.22s;">
       <div id="promo-bio-text">
         <p>Six on Friday is a five-member cover band from Northwest Chicagoland playing popular rock hits from the 80s, 90s, and 2000s. Their setlist brings crowd-pleasers from artists like Queen, The Killers, Sublime, No Doubt, Fall Out Boy, and Paramore.</p>
         <p>Originally formed as a student band at El Rey Music Center in 2016—taking their name from their original Friday 6:00 PM weekly practice slot—the band won the Illinois Battle of the Bands in 2017 and has since played local venues, street festivals, and private events across the northwest suburbs.</p>
@@ -435,66 +365,46 @@
 
   <section class="reveal">
     <h2>Sample Setlist</h2>
-    <p class="lead">A snapshot of crowd favorites in rotation. Set lengths and song selections can be tailored for bars, street festivals, or private events.</p>
+    <p class="lead">A snapshot of songs in rotation. Set lengths and song selections can be tailored for bars, street festivals, or private events.</p>
 
     <div class="setlist-grid">
       <div class="set-card">
-        <h3>80s &amp; 90s Favorites</h3>
         <ul>
-          <li>Don't Stop Me Now <span>Queen</span></li>
-          <li>Just a Girl <span>No Doubt</span></li>
-          <li>Santeria <span>Sublime</span></li>
-          <li>What I Got <span>Sublime</span></li>
-          <li>Semi-Charmed Life <span>Third Eye Blind</span></li>
-          <li>Basket Case <span>Green Day</span></li>
+          <li>Just What I Needed <span>The Cars</span></li>
+          <li>Everybody Wants to Rule the World <span>Tears for Fears</span></li>
+          <li>Hold the Line <span>Toto</span></li>
+          <li>Superstition <span>Stevie Wonder</span></li>
+          <li>Rock with You <span>Michael Jackson</span></li>
         </ul>
       </div>
 
       <div class="set-card">
-        <h3>2000s Pop-Rock &amp; Alt</h3>
         <ul>
+          <li>Take Me Out <span>Franz Ferdinand</span></li>
+          <li>Hard to Handle <span>The Black Crowes</span></li>
           <li>Mr. Brightside <span>The Killers</span></li>
-          <li>Sugar, We're Goin Down <span>Fall Out Boy</span></li>
-          <li>Misery Business <span>Paramore</span></li>
-          <li>Still Into You <span>Paramore</span></li>
           <li>All the Small Things <span>blink-182</span></li>
-          <li>Stacy's Mom <span>Fountains of Wayne</span></li>
+          <li>Sunday Morning <span>Maroon 5</span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <section class="reveal">
-    <h2>Promo Photos &amp; Logos</h2>
-    <p class="lead">Approved live photos and vector logos ready for event flyers, social posts, and festival lineups.</p>
+    <h2>Logos</h2>
+    <p class="lead">Downloadable vector logos for event flyers, social posts, and festival lineups.</p>
 
     <div class="media-grid">
       <div class="media-card">
-        <div class="media-thumb"><img src="images/DurtyNelliesWide.JPG" alt="Six on Friday live crowd shot" /></div>
+        <div class="media-thumb"><img src="images/Six on Friday Full Logo-Web.svg" alt="Six on Friday Red Full Logo" /></div>
         <div class="media-meta">
-          <span class="media-title">Live Wide Shot</span>
-          <a href="images/DurtyNelliesWide.JPG" download class="dl-link">Download JPG</a>
+          <span class="media-title">Full Logo (Red)</span>
+          <a href="images/Six on Friday Full Logo-Web.svg" download class="dl-link">Download SVG</a>
         </div>
       </div>
 
       <div class="media-card">
-        <div class="media-thumb"><img src="images/Hometownfest.JPG" alt="Six on Friday at Hometown Fest" /></div>
-        <div class="media-meta">
-          <span class="media-title">Festival Stage</span>
-          <a href="images/Hometownfest.JPG" download class="dl-link">Download JPG</a>
-        </div>
-      </div>
-
-      <div class="media-card">
-        <div class="media-thumb"><img src="images/LMN.JPG" alt="Six on Friday live performance" /></div>
-        <div class="media-meta">
-          <span class="media-title">Club Performance</span>
-          <a href="images/LMN.JPG" download class="dl-link">Download JPG</a>
-        </div>
-      </div>
-
-      <div class="media-card">
-        <div class="media-thumb logo-contain"><img src="images/Six on Friday Full Logo White.svg" alt="Six on Friday White Wordmark" /></div>
+        <div class="media-thumb"><img src="images/Six on Friday Full Logo White.svg" alt="Six on Friday White Full Logo" /></div>
         <div class="media-meta">
           <span class="media-title">Full Logo (White)</span>
           <a href="images/Six on Friday Full Logo White.svg" download class="dl-link">Download SVG</a>
@@ -502,7 +412,7 @@
       </div>
 
       <div class="media-card">
-        <div class="media-thumb logo-contain"><img src="images/logo-6.svg" alt="Six on Friday 6 Emblem" /></div>
+        <div class="media-thumb"><img src="images/logo-6.svg" alt="Six on Friday 6 Emblem" /></div>
         <div class="media-meta">
           <span class="media-title">"6" Guitar Emblem</span>
           <a href="images/logo-6.svg" download class="dl-link">Download SVG</a>
@@ -528,7 +438,7 @@
       <div class="spec-card">
         <h3>Performance Formats</h3>
         <ul>
-          <li>Full-night bar &amp; live venue sets (up to 3 sets)</li>
+          <li>Up to 3 hours of live music with a 30-minute break</li>
           <li>60–90 minute street festival &amp; outdoor stage slots</li>
           <li>Private parties, block parties &amp; community events</li>
           <li>Self-contained PA &amp; basic stage lighting available upon request</li>
