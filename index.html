@@ -178,20 +178,17 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
-    /* Backlit Stage-Light Orbs Sweeping Behind the Rectangle Perimeter */
+    /* Backlit Stage-Light Orbs Sweeping Behind the Rectangle Perimeter (Fast Start -> Gradual Deceleration -> Fade Out) */
     .frame-backglow {
       position: absolute;
       inset: -26px;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.35s ease;
     }
     .logo-wrap.glowing .frame-backglow {
       opacity: 1;
-    }
-    .logo-wrap.unfolded .frame-backglow {
-      opacity: 0.75;
     }
     .glow-spot {
       position: absolute;
@@ -203,50 +200,46 @@
       opacity: 0;
     }
     .glow-spot.red {
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.82) 0%, rgba(158, 11, 15, 0.35) 55%, transparent 75%);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.85) 0%, rgba(158, 11, 15, 0.38) 55%, transparent 75%);
     }
     .glow-spot.blue {
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.72) 0%, rgba(99, 102, 241, 0.3) 55%, transparent 75%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.75) 0%, rgba(99, 102, 241, 0.32) 55%, transparent 75%);
     }
     .glow-spot.purple {
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.68) 0%, rgba(217, 70, 239, 0.26) 55%, transparent 75%);
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.72) 0%, rgba(217, 70, 239, 0.28) 55%, transparent 75%);
     }
 
-    /* Sweep Path 1: Top-Left -> Top-Right -> Bottom-Right -> Bottom-Left -> Settle Top-Left */
+    /* Ease-out curve (cubic-bezier(0.12, 0.88, 0.28, 1)) launches fast at 0% and smoothly decelerates until fading out */
     .logo-wrap.glowing .spot-a {
-      animation: orbitStageA 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+      animation: orbitStageA 2.15s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
     }
-    /* Sweep Path 2 (Opposite Side): Bottom-Right -> Bottom-Left -> Top-Left -> Top-Right -> Settle Bottom-Right */
     .logo-wrap.glowing .spot-b {
-      animation: orbitStageB 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+      animation: orbitStageB 2.15s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
     }
-    /* Sweep Path 3 (Center-Top Accent): Top-Center -> Right Edge -> Bottom-Center -> Settle Top-Right */
     .logo-wrap.glowing .spot-c {
-      animation: orbitStageC 1.55s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+      animation: orbitStageC 2.15s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
     }
 
     @keyframes orbitStageA {
-      0%   { top: 10%; left: 12%; opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
-      18%  { opacity: 0.95; }
-      35%  { top: 8%;  left: 88%; transform: translate(-50%, -50%) scale(1.08); }
-      68%  { top: 92%; left: 88%; transform: translate(-50%, -50%) scale(1.0); }
-      88%  { top: 92%; left: 16%; opacity: 0.75; }
-      100% { top: 22%; left: 14%; opacity: 0.55; transform: translate(-50%, -50%) scale(1.15); }
+      0%   { top: 10%; left: 10%; opacity: 0.95; transform: translate(-50%, -50%) scale(0.95); }
+      25%  { top: 8%;  left: 90%; opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+      55%  { top: 92%; left: 90%; opacity: 0.78; transform: translate(-50%, -50%) scale(1.04); }
+      82%  { top: 92%; left: 18%; opacity: 0.35; transform: translate(-50%, -50%) scale(1.0); }
+      100% { top: 68%; left: 10%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
     @keyframes orbitStageB {
-      0%   { top: 90%; left: 88%; opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
-      18%  { opacity: 0.9; }
-      35%  { top: 92%; left: 12%; transform: translate(-50%, -50%) scale(1.08); }
-      68%  { top: 8%;  left: 12%; transform: translate(-50%, -50%) scale(1.0); }
-      88%  { top: 8%;  left: 84%; opacity: 0.7; }
-      100% { top: 78%; left: 86%; opacity: 0.5; transform: translate(-50%, -50%) scale(1.15); }
+      0%   { top: 90%; left: 90%; opacity: 0.9;  transform: translate(-50%, -50%) scale(0.95); }
+      25%  { top: 92%; left: 10%; opacity: 0.9;  transform: translate(-50%, -50%) scale(1.08); }
+      55%  { top: 8%;  left: 10%; opacity: 0.74; transform: translate(-50%, -50%) scale(1.04); }
+      82%  { top: 8%;  left: 82%; opacity: 0.32; transform: translate(-50%, -50%) scale(1.0); }
+      100% { top: 32%; left: 90%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
     @keyframes orbitStageC {
-      0%   { top: 6%;  left: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
-      22%  { opacity: 0.85; }
-      50%  { top: 50%; left: 95%; transform: translate(-50%, -50%) scale(1.1); }
-      80%  { top: 94%; left: 50%; opacity: 0.65; }
-      100% { top: 18%; left: 84%; opacity: 0.45; transform: translate(-50%, -50%) scale(1.15); }
+      0%   { top: 6%;  left: 45%; opacity: 0.85; transform: translate(-50%, -50%) scale(0.9); }
+      30%  { top: 48%; left: 95%; opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
+      65%  { top: 94%; left: 50%; opacity: 0.55; transform: translate(-50%, -50%) scale(1.02); }
+      88%  { top: 76%; left: 14%; opacity: 0.22; transform: translate(-50%, -50%) scale(0.98); }
+      100% { top: 58%; left: 8%;  opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
 
     @media (max-width: 640px) {
@@ -548,14 +541,12 @@
     function unfoldStage(withBackglow = false) {
       if (withBackglow) {
         logoWrap.classList.add('glowing');
-      } else {
-        logoWrap.classList.add('glowing');
       }
       logoWrap.classList.add('unfolded');
       startCycling();
     }
 
-    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Backlit Stage Orbs Sweep Around Frame */
+    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Backlit Stage Orbs Sweep & Fade */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
         unfoldStage(false);
