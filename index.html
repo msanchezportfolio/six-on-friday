@@ -59,6 +59,7 @@
       top: -60px;
       left: -100px;
       background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 68%);
+      animation: driftBlue 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .light-purple {
       width: 580px;
@@ -66,6 +67,7 @@
       top: 130px;
       right: -120px;
       background: radial-gradient(circle, rgba(168, 85, 247, 0.34), transparent 68%);
+      animation: driftPurple 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .light-yellow {
       width: 500px;
@@ -73,6 +75,7 @@
       top: 50%;
       left: 10%;
       background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 68%);
+      animation: driftYellow 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .light-blue-low {
       width: 520px;
@@ -80,6 +83,28 @@
       bottom: -80px;
       right: 8%;
       background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 68%);
+      animation: driftBlueLow 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes driftBlue {
+      0%   { transform: translate(-80px, -50px) scale(0.92); }
+      45%  { transform: translate(110px, 65px) scale(1.06); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes driftPurple {
+      0%   { transform: translate(90px, -60px) scale(0.92); }
+      45%  { transform: translate(-115px, 55px) scale(1.06); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes driftYellow {
+      0%   { transform: translate(-70px, 70px) scale(0.94); }
+      45%  { transform: translate(95px, -60px) scale(1.05); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes driftBlueLow {
+      0%   { transform: translate(85px, 65px) scale(0.94); }
+      45%  { transform: translate(-100px, -55px) scale(1.05); }
+      100% { transform: translate(0, 0) scale(1); }
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
