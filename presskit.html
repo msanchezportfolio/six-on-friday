@@ -142,49 +142,6 @@
     h2 { font-size: 1.8rem; }
     .lead { color: var(--muted); font-size: 1.02rem; max-width: 780px; margin-bottom: 1.25rem; }
 
-    /* Copyable Band Bio Card */
-    .bio-box {
-      background: rgba(24, 24, 29, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    .bio-box p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 0.9rem;
-    }
-    .bio-box p:last-of-type { margin-bottom: 1.25rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--red);
-      color: #fff;
-      padding: 0.72rem 1.35rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:hover { background: var(--red-hi); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(196, 18, 23, 0.35); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--txt);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--red-hi);
-      box-shadow: none;
-    }
-
     /* Sample Setlist Two-Column Grid */
     .setlist-grid {
       display: grid;
@@ -218,7 +175,7 @@
     /* Logos Download Grid */
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.25rem;
     }
     .media-card {
@@ -259,13 +216,18 @@
       font-weight: 600;
       color: var(--txt);
     }
+    .dl-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
     .dl-link {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--red-hi);
       text-decoration: none;
       white-space: nowrap;
-      padding: 0.3rem 0.6rem;
+      padding: 0.28rem 0.55rem;
       border: 1px solid rgba(196, 18, 23, 0.45);
       border-radius: 5px;
       transition: background 0.2s, color 0.2s;
@@ -274,58 +236,15 @@
       background: var(--red-hi);
       color: #fff;
     }
-
-    /* Stage Plot & Booking Specs */
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .spec-card {
-      background: rgba(24, 24, 29, 0.85);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1.35rem 1.5rem;
-    }
-    .spec-card h3 {
-      font-size: 1.05rem;
-      color: #fff;
-      margin-bottom: 0.65rem;
-    }
-    .spec-card ul {
-      list-style: none;
-      display: grid;
-      gap: 0.4rem;
+    .dl-link.placeholder {
       color: var(--muted);
-      font-size: 0.92rem;
+      border-color: rgba(255, 255, 255, 0.16);
+      opacity: 0.65;
+      cursor: not-allowed;
     }
-    .spec-card li::before {
-      content: "• ";
-      color: var(--red-hi);
-      font-weight: 700;
-    }
-
-    /* Booking CTA Box */
-    .cta-box {
-      background: rgba(24, 24, 29, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-    .cta-box h3 {
-      font-family: var(--display);
-      font-size: 1.45rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.25rem;
-    }
-    .cta-box p {
+    .dl-link.placeholder:hover {
+      background: transparent;
       color: var(--muted);
-      font-size: 0.95rem;
     }
 
     footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); font-size: 0.9rem; }
@@ -354,20 +273,10 @@
 
   <section>
     <h1 class="fade-up" style="--delay: 0.08s;">Press Kit</h1>
-    <div class="bio-box fade-up" style="--delay: 0.22s;">
-      <div id="promo-bio-text">
-        <p>Six on Friday is a five-member cover band from Northwest Chicagoland playing popular rock hits from the 80s, 90s, and 2000s. Their setlist brings crowd-pleasers from artists like Queen, The Killers, Sublime, No Doubt, Fall Out Boy, and Paramore.</p>
-        <p>Originally formed as a student band at El Rey Music Center in 2016—taking their name from their original Friday 6:00 PM weekly practice slot—the band won the Illinois Battle of the Bands in 2017 and has since played local venues, street festivals, and private events across the northwest suburbs.</p>
-      </div>
-      <button type="button" class="btn btn-ghost" id="copy-bio-btn" onclick="copyBio()">Copy Bio Text</button>
-    </div>
-  </section>
+    <h2 class="fade-up" style="--delay: 0.16s;">Sample Setlist</h2>
+    <p class="lead fade-up" style="--delay: 0.24s;">A snapshot of songs in rotation. We can play up to 3 hours of live music with a 30-minute break, and set lengths can be tailored for bars, street festivals, or private events.</p>
 
-  <section class="reveal">
-    <h2>Sample Setlist</h2>
-    <p class="lead">A snapshot of songs in rotation. Set lengths and song selections can be tailored for bars, street festivals, or private events.</p>
-
-    <div class="setlist-grid">
+    <div class="setlist-grid fade-up" style="--delay: 0.34s;">
       <div class="set-card">
         <ul>
           <li>Just What I Needed <span>The Cars</span></li>
@@ -390,16 +299,19 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section class="reveal" style="border-bottom: none;">
     <h2>Logos</h2>
-    <p class="lead">Downloadable vector logos for event flyers, social posts, and festival lineups.</p>
+    <p class="lead">Downloadable logos for event flyers, social posts, and festival lineups.</p>
 
     <div class="media-grid">
       <div class="media-card">
         <div class="media-thumb"><img src="images/Six on Friday Full Logo-Web.svg" alt="Six on Friday Red Full Logo" /></div>
         <div class="media-meta">
           <span class="media-title">Full Logo (Red)</span>
-          <a href="images/Six on Friday Full Logo-Web.svg" download class="dl-link">Download SVG</a>
+          <div class="dl-group">
+            <a href="images/Six on Friday Full Logo-Web.svg" download class="dl-link">SVG</a>
+            <a href="#" download class="dl-link placeholder" title="PNG coming soon" onclick="return false;">PNG</a>
+          </div>
         </div>
       </div>
 
@@ -407,7 +319,10 @@
         <div class="media-thumb"><img src="images/Six on Friday Full Logo White.svg" alt="Six on Friday White Full Logo" /></div>
         <div class="media-meta">
           <span class="media-title">Full Logo (White)</span>
-          <a href="images/Six on Friday Full Logo White.svg" download class="dl-link">Download SVG</a>
+          <div class="dl-group">
+            <a href="images/Six on Friday Full Logo White.svg" download class="dl-link">SVG</a>
+            <a href="#" download class="dl-link placeholder" title="PNG coming soon" onclick="return false;">PNG</a>
+          </div>
         </div>
       </div>
 
@@ -415,43 +330,12 @@
         <div class="media-thumb"><img src="images/logo-6.svg" alt="Six on Friday 6 Emblem" /></div>
         <div class="media-meta">
           <span class="media-title">"6" Guitar Emblem</span>
-          <a href="images/logo-6.svg" download class="dl-link">Download SVG</a>
+          <div class="dl-group">
+            <a href="images/logo-6.svg" download class="dl-link">SVG</a>
+            <a href="#" download class="dl-link placeholder" title="PNG coming soon" onclick="return false;">PNG</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="reveal" style="border-bottom: none;">
-    <h2>Stage &amp; Booking Info</h2>
-    <div class="specs-grid" style="margin-bottom: 2rem;">
-      <div class="spec-card">
-        <h3>Band Lineup &amp; Inputs</h3>
-        <ul>
-          <li>Lead Vocals (1 wireless/wired vocal mic)</li>
-          <li>Keyboard / Synth (stereo L/R direct out)</li>
-          <li>Lead Guitar (amp mic or direct out + backup vocals)</li>
-          <li>Bass Guitar (DI / amp out)</li>
-          <li>Acoustic Drum Kit (5-piece kit)</li>
-        </ul>
-      </div>
-
-      <div class="spec-card">
-        <h3>Performance Formats</h3>
-        <ul>
-          <li>Up to 3 hours of live music with a 30-minute break</li>
-          <li>60–90 minute street festival &amp; outdoor stage slots</li>
-          <li>Private parties, block parties &amp; community events</li>
-          <li>Self-contained PA &amp; basic stage lighting available upon request</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="cta-box">
-      <div>
-        <h3>Ready to Book Six on Friday?</h3>
-        <p>Reach out with your date, venue, and set details and we’ll follow up shortly.</p>
-      </div>
-      <a href="index.html#book" class="btn">Go to Booking Form</a>
     </div>
   </section>
 
@@ -464,16 +348,6 @@
 
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    function copyBio() {
-      const bioEl = document.getElementById('promo-bio-text');
-      const btn = document.getElementById('copy-bio-btn');
-      const text = Array.from(bioEl.querySelectorAll('p')).map(p => p.textContent.trim()).join('\n\n');
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy Bio Text'; }, 2000);
-      });
-    }
   </script>
 </body>
 </html>
