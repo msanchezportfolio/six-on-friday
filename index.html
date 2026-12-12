@@ -46,65 +46,67 @@
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      animation: glowFadeIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: glowFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .stage-lights span {
       position: absolute;
       border-radius: 50%;
-      filter: blur(95px);
+      filter: blur(85px);
+      will-change: transform, opacity;
     }
     .light-blue {
       width: 540px;
       height: 540px;
       top: -60px;
       left: -100px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 68%);
-      animation: driftBlue 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.42), transparent 68%);
     }
     .light-purple {
       width: 580px;
       height: 580px;
       top: 130px;
       right: -120px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.34), transparent 68%);
-      animation: driftPurple 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.40), transparent 68%);
     }
     .light-yellow {
       width: 500px;
       height: 500px;
       top: 50%;
       left: 10%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 68%);
-      animation: driftYellow 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.28), transparent 68%);
     }
     .light-blue-low {
       width: 520px;
       height: 520px;
       bottom: -80px;
       right: 8%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 68%);
-      animation: driftBlueLow 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.34), transparent 68%);
     }
 
+    .stage-lights.sweeping .light-blue     { animation: driftBlue 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stage-lights.sweeping .light-purple   { animation: driftPurple 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stage-lights.sweeping .light-yellow   { animation: driftYellow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stage-lights.sweeping .light-blue-low { animation: driftBlueLow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
     @keyframes driftBlue {
-      0%   { transform: translate(-80px, -50px) scale(0.92); }
-      45%  { transform: translate(110px, 65px) scale(1.06); }
-      100% { transform: translate(0, 0) scale(1); }
+      0%   { transform: translate(-180px, -120px) scale(0.82); opacity: 0.5; }
+      45%  { transform: translate(240px, 140px) scale(1.14); opacity: 1; }
+      100% { transform: translate(0, 0) scale(1); opacity: 1; }
     }
     @keyframes driftPurple {
-      0%   { transform: translate(90px, -60px) scale(0.92); }
-      45%  { transform: translate(-115px, 55px) scale(1.06); }
-      100% { transform: translate(0, 0) scale(1); }
+      0%   { transform: translate(200px, -130px) scale(0.82); opacity: 0.5; }
+      45%  { transform: translate(-250px, 120px) scale(1.14); opacity: 1; }
+      100% { transform: translate(0, 0) scale(1); opacity: 1; }
     }
     @keyframes driftYellow {
-      0%   { transform: translate(-70px, 70px) scale(0.94); }
-      45%  { transform: translate(95px, -60px) scale(1.05); }
-      100% { transform: translate(0, 0) scale(1); }
+      0%   { transform: translate(-160px, 160px) scale(0.85); opacity: 0.45; }
+      45%  { transform: translate(220px, -140px) scale(1.12); opacity: 1; }
+      100% { transform: translate(0, 0) scale(1); opacity: 1; }
     }
     @keyframes driftBlueLow {
-      0%   { transform: translate(85px, 65px) scale(0.94); }
-      45%  { transform: translate(-100px, -55px) scale(1.05); }
-      100% { transform: translate(0, 0) scale(1); }
+      0%   { transform: translate(190px, 150px) scale(0.85); opacity: 0.5; }
+      45%  { transform: translate(-220px, -130px) scale(1.12); opacity: 1; }
+      100% { transform: translate(0, 0) scale(1); opacity: 1; }
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
@@ -435,7 +437,7 @@
   </style>
 </head>
 <body>
-  <div class="stage-lights" aria-hidden="true">
+  <div class="stage-lights" id="stage-lights" aria-hidden="true">
     <span class="light-blue"></span>
     <span class="light-purple"></span>
     <span class="light-yellow"></span>
@@ -522,6 +524,7 @@
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
+    const stageLights = document.getElementById('stage-lights');
     const heroLogo = document.getElementById('hero-logo');
     const logoWrap = document.getElementById('logo-wrap');
     const bandSlides = document.getElementById('band-slides');
@@ -571,9 +574,10 @@
       startCycling();
     }
 
-    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Hold Red 6 Briefly -> Backlit Stage Orbs Sweep & Fade */
+    /* White Trace Starts -> Red 6 Fades In Early (160ms) -> Stage Lights Sweep & Settle as Rectangle Expands */
     (async function runLogoTrace() {
       if (sessionStorage.getItem('sof_logo_traced')) {
+        stageLights.classList.add('sweeping');
         unfoldStage(false);
         return;
       }
@@ -605,6 +609,7 @@
         await new Promise(resolve => setTimeout(resolve, 220));
 
         logoWrap.appendChild(traceSvg);
+        stageLights.classList.add('sweeping');
 
         /* Reveal the red 6 early while the white outline is actively drawing */
         setTimeout(() => heroLogo.classList.remove('tracing'), 160);
@@ -614,6 +619,7 @@
         setTimeout(() => unfoldStage(true), 1050);
       } catch (err) {
         heroLogo.classList.remove('tracing');
+        stageLights.classList.add('sweeping');
         unfoldStage(true);
       }
     })();
