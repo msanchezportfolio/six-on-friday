@@ -120,7 +120,7 @@
         border-bottom: 1px solid transparent;
         transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.32s ease, visibility 0.32s ease;
       }
-      .links.open { max-height: 320px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
+      .links.open { max-height: 360px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
       .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
       .stage-lights span { width: 340px; height: 340px; filter: blur(75px); }
@@ -178,7 +178,7 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
-    /* Backlit Stage-Light Orbs Sweeping Behind the Rectangle Perimeter (Fast Start -> Gradual Deceleration -> Fade Out) */
+    /* Backlit Stage-Light Orbs Sweeping Smoothly Around Corners */
     .frame-backglow {
       position: absolute;
       inset: -26px;
@@ -209,37 +209,36 @@
       background: radial-gradient(circle, rgba(168, 85, 247, 0.72) 0%, rgba(217, 70, 239, 0.28) 55%, transparent 75%);
     }
 
-    /* Ease-out curve (cubic-bezier(0.12, 0.88, 0.28, 1)) launches fast at 0% and smoothly decelerates until fading out */
     .logo-wrap.glowing .spot-a {
-      animation: orbitStageA 1s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
+      animation: orbitStageA 1.5s linear forwards;
     }
     .logo-wrap.glowing .spot-b {
-      animation: orbitStageB 1s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
+      animation: orbitStageB 1.5s linear forwards;
     }
     .logo-wrap.glowing .spot-c {
-      animation: orbitStageC 1s cubic-bezier(0.12, 0.88, 0.28, 1) forwards;
+      animation: orbitStageC 1.5s linear forwards;
     }
 
     @keyframes orbitStageA {
-      0%   { top: 10%; left: 10%; opacity: 0.95; transform: translate(-50%, -50%) scale(0.95); }
-      25%  { top: 8%;  left: 90%; opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
-      55%  { top: 92%; left: 90%; opacity: 0.78; transform: translate(-50%, -50%) scale(1.04); }
-      82%  { top: 92%; left: 18%; opacity: 0.35; transform: translate(-50%, -50%) scale(1.0); }
-      100% { top: 68%; left: 10%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
+      0%   { top: 10%; left: 10%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
+      15%  { opacity: 0.95; }
+      45%  { top: 8%;  left: 90%; opacity: 0.8;  transform: translate(-50%, -50%) scale(1.06); }
+      80%  { top: 92%; left: 90%; opacity: 0.25; transform: translate(-50%, -50%) scale(1.0); }
+      100% { top: 92%; left: 65%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
     @keyframes orbitStageB {
-      0%   { top: 90%; left: 90%; opacity: 0.9;  transform: translate(-50%, -50%) scale(0.95); }
-      25%  { top: 92%; left: 10%; opacity: 0.9;  transform: translate(-50%, -50%) scale(1.08); }
-      55%  { top: 8%;  left: 10%; opacity: 0.74; transform: translate(-50%, -50%) scale(1.04); }
-      82%  { top: 8%;  left: 82%; opacity: 0.32; transform: translate(-50%, -50%) scale(1.0); }
-      100% { top: 32%; left: 90%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
+      0%   { top: 90%; left: 90%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
+      15%  { opacity: 0.9; }
+      45%  { top: 92%; left: 10%; opacity: 0.75; transform: translate(-50%, -50%) scale(1.06); }
+      80%  { top: 8%;  left: 10%; opacity: 0.22; transform: translate(-50%, -50%) scale(1.0); }
+      100% { top: 8%;  left: 35%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
     @keyframes orbitStageC {
-      0%   { top: 6%;  left: 45%; opacity: 0.85; transform: translate(-50%, -50%) scale(0.9); }
-      30%  { top: 48%; left: 95%; opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
-      65%  { top: 94%; left: 50%; opacity: 0.55; transform: translate(-50%, -50%) scale(1.02); }
-      88%  { top: 76%; left: 14%; opacity: 0.22; transform: translate(-50%, -50%) scale(0.98); }
-      100% { top: 58%; left: 8%;  opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
+      0%   { top: 6%;  left: 30%; opacity: 0;    transform: translate(-50%, -50%) scale(0.9); }
+      15%  { opacity: 0.85; }
+      50%  { top: 35%; left: 94%; opacity: 0.65; transform: translate(-50%, -50%) scale(1.06); }
+      85%  { top: 92%; left: 72%; opacity: 0.18; transform: translate(-50%, -50%) scale(1.0); }
+      100% { top: 94%; left: 45%; opacity: 0;    transform: translate(-50%, -50%) scale(0.95); }
     }
 
     @media (max-width: 640px) {
@@ -424,6 +423,7 @@
       <button class="toggle" aria-label="Toggle Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
       <ul class="links" onclick="closeMenu()">
         <li><a href="about.html">About</a></li>
+        <li><a href="presskit.html">Press Kit</a></li>
         <li><a href="#shows">Shows</a></li>
         <li><a href="#book">Book Us</a></li>
       </ul>
