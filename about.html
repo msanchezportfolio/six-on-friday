@@ -235,6 +235,9 @@
         0 0 42px rgba(220, 38, 38, 0.45);
       z-index: 20;
     }
+    .member-card.is-active {
+      animation-play-state: paused;
+    }
     .member-card:active {
       transform: rotate(0deg) scale(0.96);
     }
@@ -497,8 +500,8 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      background: rgba(28, 28, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(28, 28, 34, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       color: #fff;
@@ -719,6 +722,7 @@
     function openMember(card) {
       if (flyer || isClosing) return;
       activeCard = card;
+      activeCard.classList.add('is-active');
       activeImg = card.querySelector('img');
 
       bioName.textContent = card.dataset.name;
@@ -766,32 +770,51 @@
 
       const currentFlyer = flyer;
       const currentImg = activeImg;
+      const currentCard = activeCard;
       const dest = photoSlot.getBoundingClientRect();
       const back = currentImg.getBoundingClientRect();
-      const rot = getComputedStyle(activeCard).getPropertyValue('--rot').trim() || '0deg';
+      const rot = getComputedStyle(currentCard).getPropertyValue('--rot').trim() || '0deg';
 
       const dx = back.left - dest.left;
       const dy = back.top - dest.top;
       const sx = back.width / dest.width;
       const sy = back.height / dest.height;
 
+      // Compensate border-radius for scale so corners match the card pixel-for-pixel
+      const isMobile = window.innerWidth <= 768;
+      const cardRadius = isMobile ? 14 : 19;
+      const scaledRadiusX = cardRadius / sx;
+      const scaledRadiusY = cardRadius / sy;
+
       overlay.classList.remove('open');
-      currentFlyer.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
-      currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
+
+      requestAnimationFrame(() => {
+        currentFlyer.style.transition =
+          'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease';
+        currentFlyer.style.borderRadius = `${scaledRadiusX}px / ${scaledRadiusY}px`;
+        currentFlyer.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.32)';
+        currentFlyer.style.borderColor = isMobile
+          ? 'rgba(255, 255, 255, 0.38)'
+          : 'rgba(255, 255, 255, 0.16)';
+        currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
+      });
 
       let cleaned = false;
       const done = () => {
         if (cleaned) return;
         cleaned = true;
-        currentFlyer.remove();
         currentImg.style.visibility = 'visible';
+        currentFlyer.remove();
+        currentCard.classList.remove('is-active');
         flyer = null;
         activeImg = null;
         activeCard = null;
         isClosing = false;
       };
-      currentFlyer.addEventListener('transitionend', done, { once: true });
-      setTimeout(done, 400);
+      currentFlyer.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'transform') done();
+      }, { once: true });
+      setTimeout(done, 430);
     }
 
     overlay.addEventListener('scroll', () => {
