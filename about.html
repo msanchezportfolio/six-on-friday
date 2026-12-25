@@ -202,7 +202,8 @@
       transition:
         transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
         box-shadow 0.3s ease,
-        border-color 0.3s ease;
+        border-color 0.3s ease,
+        opacity 0.15s ease;
       animation: cardFloat var(--float-dur, 6.5s) ease-in-out var(--float-delay, 0s) infinite;
     }
 
@@ -233,9 +234,18 @@
         0 0 38px rgba(220, 38, 38, 0.42);
       z-index: 20;
     }
-    .member-card.is-active {
+
+    /* Pause all bobbing cards on desktop while a bio modal is open */
+    body.modal-open .member-card {
       animation-play-state: paused;
     }
+
+    /* Hide the active card cleanly behind its flying photo & modal */
+    .member-card.is-active {
+      animation-play-state: paused;
+      opacity: 0;
+    }
+
     .member-card:active {
       transform: rotate(0deg) scale(0.96);
     }
@@ -425,12 +435,12 @@
     }
     .stages-more a:hover { color: var(--red-hi); }
 
-    /* Clean Dark Scrim Modal Overlay & GPU FLIP (Zero Blur Repaints) */
+    /* Opaque Dark Scrim Modal Overlay & GPU FLIP (Zero Blur Repaints) */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(8, 8, 12, 0.86);
+      background: rgba(8, 8, 12, 0.96);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -720,6 +730,7 @@
       activeCard = card;
       activeCard.classList.add('is-active');
       activeImg = card.querySelector('img');
+      document.body.classList.add('modal-open');
 
       bioName.textContent = card.dataset.name;
       bioRole.textContent = card.dataset.role;
@@ -788,8 +799,9 @@
         if (cleaned) return;
         cleaned = true;
         currentImg.style.visibility = 'visible';
-        currentFlyer.remove();
         currentCard.classList.remove('is-active');
+        currentFlyer.remove();
+        document.body.classList.remove('modal-open');
         flyer = null;
         activeImg = null;
         activeCard = null;
