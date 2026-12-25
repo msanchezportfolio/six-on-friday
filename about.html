@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (sessionStorage.getItem('sof_about_seen')) {
+      document.documentElement.classList.add('no-about-intro');
+    } else {
+      sessionStorage.setItem('sof_about_seen', '1');
+    }
+  </script>
   <style>
     @font-face {
       font-family: 'Debute';
@@ -127,11 +134,16 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Staggered Word & Heading Fade-In on About Us */
+    /* Staggered Word & Heading Fade-In on About Us (First Visit per Session Only) */
     .fade-up {
       opacity: 0;
       transform: translateY(16px);
       animation: textFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) forwards;
+    }
+    html.no-about-intro .fade-up {
+      animation: none;
+      opacity: 1;
+      transform: none;
     }
     @keyframes textFadeUp {
       to { opacity: 1; transform: translateY(0); }
@@ -182,6 +194,7 @@
     .member-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; background: #111115; }
     .member-info { margin-top: 0.6rem; text-align: center; }
     .member-label { font-family: var(--display); font-size: 1rem; letter-spacing: 0.04em; color: var(--txt); }
+    .last-name { display: none; }
     .member-role { font-size: 0.78rem; color: var(--muted); }
 
     /* Scattered Positions for the 5 Members */
@@ -223,6 +236,7 @@
         text-align: left;
       }
       .member-label { font-size: 1.15rem; }
+      .last-name { display: inline; }
       .member-role { font-size: 0.86rem; }
     }
 
@@ -478,7 +492,7 @@
       <div class="member-card m1" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Lucy is an original member of the band. She...">
         <img src="images/lucy-bio.jpg" alt="Lucy Bullock" />
         <div class="member-info">
-          <div class="member-label">Lucy</div>
+          <div class="member-label">Lucy<span class="last-name"> Bullock</span></div>
           <div class="member-role">Lead Vocals</div>
         </div>
       </div>
@@ -486,7 +500,7 @@
       <div class="member-card m2" data-name="Matthew Sanchez" data-role="Keyboard" data-bio="Matthew is an original member of the band. His personal music taste leans toward dance, electro-pop, and urban latino, but he still enjoys every moment of playing rock music with the band. Off the stage, he works as a mechanical engineer and enjoys exploring new nature preserves in the Chicagoland area.">
         <img src="images/matthew-bio.jpg" alt="Matthew Sanchez" />
         <div class="member-info">
-          <div class="member-label">Matthew</div>
+          <div class="member-label">Matthew<span class="last-name"> Sanchez</span></div>
           <div class="member-role">Keyboard</div>
         </div>
       </div>
@@ -494,7 +508,7 @@
       <div class="member-card m3" data-name="Nathan McKann" data-role="Lead Guitar" data-bio="Nathan joined Six on Friday in 2018. He...">
         <img src="images/nathan-bio.jpg" alt="Nathan McKann" />
         <div class="member-info">
-          <div class="member-label">Nathan</div>
+          <div class="member-label">Nathan<span class="last-name"> McKann</span></div>
           <div class="member-role">Lead Guitar</div>
         </div>
       </div>
@@ -502,7 +516,7 @@
       <div class="member-card m4" data-name="Zach Olbur" data-role="Bass Guitar" data-bio="Zach joined Six on Friday in 2018. His...">
         <img src="images/logo-6.svg" alt="Zach Olbur" />
         <div class="member-info">
-          <div class="member-label">Zach</div>
+          <div class="member-label">Zach<span class="last-name"> Olbur</span></div>
           <div class="member-role">Bass Guitar</div>
         </div>
       </div>
@@ -510,7 +524,7 @@
       <div class="member-card m5" data-name="JD Corso" data-role="Drums" data-bio="JD is an original member of the band. He...">
         <img src="images/jd-bio.jpg" alt="JD Corso" />
         <div class="member-info">
-          <div class="member-label">JD</div>
+          <div class="member-label">JD<span class="last-name"> Corso</span></div>
           <div class="member-role">Drums</div>
         </div>
       </div>
