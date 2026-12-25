@@ -101,7 +101,13 @@
       z-index: 1;
       padding-top: 2.5rem;
       padding-bottom: 2.5rem;
-      @media (max-width: 768px) {
+    }
+    .band-hero h1 { margin-bottom: 0.9rem; }
+    .band-hero .lead { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.75rem; }
+    .band-hero .lead:last-child { margin-bottom: 0; }
+
+    /* Compact Mobile Spacing for Top About Us Section */
+    @media (max-width: 768px) {
       .band-hero > section {
         padding: 1.5rem 1.25rem 1.6rem;
       }
@@ -115,10 +121,7 @@
         margin-bottom: 0.55rem;
       }
     }
-    }
-    .band-hero h1 { margin-bottom: 0.9rem; }
-    .band-hero .lead { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.75rem; }
-    .band-hero .lead:last-child { margin-bottom: 0; }
+
     @keyframes glowFadeIn {
       from { opacity: 0; transform: scale(0.96); }
       to { opacity: 1; transform: scale(1); }
