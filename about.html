@@ -29,15 +29,15 @@
     html { scroll-behavior: smooth; }
     body { position: relative; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; overflow-x: hidden; }
 
-    /* Subdued Red-Led Ambient Stage Glow Behind the Page */
+    /* Subdued Red-Led Ambient Stage Glow Scrolling With the Page */
     .stage-lights {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      animation: glowFadeIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: glowFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .stage-lights span {
       position: absolute;
@@ -69,7 +69,7 @@
 
     /* Sticky Frosted Header */
     header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
-    header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
+    header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: -1; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; text-decoration: none; color: var(--txt); }
     .brand img { height: 50px; width: auto; display: block; }
@@ -85,7 +85,7 @@
 
     @media (max-width: 768px) {
       .toggle { display: block; }
-      .links { flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(14,14,17,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 0 1.5rem; gap: 0; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; border-bottom: 1px solid transparent; transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.32s ease, visibility 0.32s ease; }
+      .links { flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(14,14,17,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 0 1.5rem; gap: 0; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; border-bottom: 1px solid transparent; transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.32s ease, visibility 0.32s ease; }
       .links.open { max-height: 400px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
       .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
@@ -160,7 +160,7 @@
     .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
 
     /* ============================================================
-       LIQUID GLASS "MEET THE BAND" SECTION
+       OPTIMIZED LIQUID GLASS "MEET THE BAND" SECTION
        ============================================================ */
     .meet-section {
       position: relative;
@@ -183,27 +183,28 @@
       padding: 0.72rem 0.72rem 0.95rem;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.14) 0%,
         rgba(255, 255, 255, 0.05) 48%,
-        rgba(196, 18, 23, 0.11) 100%
+        rgba(196, 18, 23, 0.12) 100%
       );
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-        inset 0 -10px 20px rgba(0, 0, 0, 0.22),
-        0 18px 38px rgba(0, 0, 0, 0.48),
-        0 0 28px rgba(196, 18, 23, 0.24);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.2),
+        0 16px 34px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(196, 18, 23, 0.2);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       overflow: hidden;
+      will-change: transform;
       transform: rotate(var(--rot));
       transition:
-        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
       animation: cardFloat var(--float-dur, 6.5s) ease-in-out var(--float-delay, 0s) infinite;
     }
 
@@ -215,24 +216,23 @@
       border-radius: inherit;
       background: linear-gradient(
         125deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(255, 255, 255, 0.06) 32%,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.05) 32%,
         transparent 58%
       );
       opacity: 0.75;
       pointer-events: none;
-      transition: opacity 0.3s ease;
     }
 
     .member-card:hover {
       animation-play-state: paused;
-      transform: rotate(0deg) scale(1.08) translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.58);
+      transform: rotate(0deg) scale(1.07) translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.55);
       box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.75),
-        inset 0 -8px 22px rgba(196, 18, 23, 0.2),
-        0 24px 48px rgba(0, 0, 0, 0.58),
-        0 0 42px rgba(220, 38, 38, 0.45);
+        inset 0 2px 2px rgba(255, 255, 255, 0.7),
+        inset 0 -8px 20px rgba(196, 18, 23, 0.2),
+        0 22px 44px rgba(0, 0, 0, 0.56),
+        0 0 38px rgba(220, 38, 38, 0.42);
       z-index: 20;
     }
     .member-card.is-active {
@@ -244,7 +244,7 @@
 
     @keyframes cardFloat {
       0%, 100% { translate: 0 0; }
-      50%      { translate: 0 -8px; }
+      50%      { translate: 0 -7px; }
     }
 
     .member-card img {
@@ -257,7 +257,7 @@
       display: block;
       background: #111115;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
     }
     .member-info { position: relative; z-index: 1; margin-top: 0.65rem; text-align: center; }
     .member-label { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.04em; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
@@ -271,7 +271,7 @@
     .m4 { bottom: 4%; left: 18%; --rot: 4deg; --float-dur: 7.4s; --float-delay: -0.9s; }
     .m5 { bottom: 3%; right: 17%; --rot: -3.5deg; --float-dur: 6.8s; --float-delay: -3.2s; }
 
-    /* Liquid Glass Row List on Mobile */
+    /* Lightweight Glass Row List on Mobile (No heavy per-card blur) */
     @media (max-width: 768px) {
       .scatter-stage {
         height: auto;
@@ -289,23 +289,30 @@
         gap: 1rem;
         padding: 0.65rem 1rem 0.65rem 0.7rem;
         border-radius: 22px;
+        background: linear-gradient(
+          145deg,
+          rgba(38, 38, 46, 0.88) 0%,
+          rgba(26, 26, 32, 0.84) 60%,
+          rgba(78, 18, 22, 0.65) 100%
+        );
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         transform: none;
         --rot: 0deg;
         animation: none;
         box-shadow:
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
-          inset 0 -8px 16px rgba(0, 0, 0, 0.2),
-          0 12px 26px rgba(0, 0, 0, 0.42);
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+          0 10px 22px rgba(0, 0, 0, 0.4);
       }
-      .member-card:hover { transform: scale(1.02); }
-      .member-card:active { transform: scale(0.97); }
+      .member-card:hover { transform: scale(1.015); }
+      .member-card:active { transform: scale(0.975); }
       .member-card img {
         width: 66px;
         height: 82px;
         aspect-ratio: 4 / 5;
         border-radius: 14px;
         flex-shrink: 0;
-        border: 1.5px solid rgba(255, 255, 255, 0.38);
+        border: 1.5px solid rgba(255, 255, 255, 0.36);
       }
       .member-info {
         margin-top: 0;
@@ -422,21 +429,21 @@
     }
     .stages-more a:hover { color: var(--red-hi); }
 
-    /* Liquid Glass Fullscreen Modal Overlay & Springy GPU FLIP */
+    /* Liquid Glass Fullscreen Modal Overlay & GPU FLIP */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(10, 10, 14, 0.72);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
     .overlay.open { opacity: 1; pointer-events: auto; }
     .modal-box {
@@ -455,32 +462,29 @@
       position: relative;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.06) 55%,
-        rgba(196, 18, 23, 0.12) 100%
+        rgba(38, 38, 46, 0.92) 0%,
+        rgba(24, 24, 30, 0.92) 60%,
+        rgba(86, 18, 22, 0.85) 100%
       );
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 26px;
       padding: 2rem;
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
-        inset 0 -10px 24px rgba(0, 0, 0, 0.22),
-        0 24px 60px rgba(0, 0, 0, 0.6);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        0 24px 56px rgba(0, 0, 0, 0.6);
       opacity: 0;
-      transform: translate3d(20px, 0, 0) scale(0.94);
+      transform: translate3d(18px, 0, 0) scale(0.95);
       transition:
-        opacity 0.32s ease 0.08s,
-        transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) 0.06s;
+        opacity 0.28s ease 0.06s,
+        transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) 0.04s;
     }
     .overlay.open .bio-panel { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     .bio-panel h3 { font-family: var(--display); font-size: 1.9rem; letter-spacing: 0.04em; margin-bottom: 0.2rem; color: #fff; }
     .bio-tag {
       display: inline-block;
       color: #fff;
-      background: rgba(196, 18, 23, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(196, 18, 23, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 0.18rem 0.7rem;
       border-radius: 999px;
       font-weight: 700;
@@ -491,7 +495,7 @@
     }
     .bio-panel p { color: rgba(255, 255, 255, 0.88); font-size: 1rem; }
 
-    /* More Opaque Close Button */
+    /* Opaque Close Button */
     .close-btn {
       position: absolute;
       top: -14px;
@@ -501,9 +505,7 @@
       height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.42);
-      background: rgba(28, 28, 34, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(28, 28, 34, 0.96);
       color: #fff;
       font-size: 1.1rem;
       line-height: 1;
@@ -512,24 +514,24 @@
       align-items: center;
       justify-content: center;
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
         0 8px 20px rgba(0, 0, 0, 0.65);
-      transition: background 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: background 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .close-btn:hover { background: var(--red-hi); transform: scale(1.14); }
+    .close-btn:hover { background: var(--red-hi); transform: scale(1.12); }
 
-    /* Pure GPU Transform Animation with Springy Overshoot on Open */
+    /* Pure GPU Transform-Only Flight Animation */
     .flying-photo {
       position: fixed;
       z-index: 2010;
       object-fit: cover;
-      border-radius: 26px;
-      border: 2px solid rgba(255, 255, 255, 0.42);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68);
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
       pointer-events: none;
       transform-origin: top left;
       will-change: transform;
-      transition: transform 0.46s cubic-bezier(0.34, 1.32, 0.64, 1);
+      transition: transform 0.44s cubic-bezier(0.34, 1.3, 0.64, 1);
     }
 
     @media (max-width: 768px) {
@@ -549,7 +551,7 @@
         width: min(180px, 46vw);
         margin: 0 auto;
       }
-      .bio-panel { padding: 1.35rem; transform: translate3d(0, 18px, 0) scale(0.95); }
+      .bio-panel { padding: 1.35rem; transform: translate3d(0, 16px, 0) scale(0.95); }
       .overlay.open .bio-panel { transform: translate3d(0, 0, 0) scale(1); }
       .bio-panel h3 { font-size: 1.45rem; }
       .bio-tag { margin-bottom: 0.7rem; font-size: 0.76rem; }
@@ -780,22 +782,10 @@
       const sx = back.width / dest.width;
       const sy = back.height / dest.height;
 
-      // Compensate border-radius for scale so corners match the card pixel-for-pixel
-      const isMobile = window.innerWidth <= 768;
-      const cardRadius = isMobile ? 14 : 19;
-      const scaledRadiusX = cardRadius / sx;
-      const scaledRadiusY = cardRadius / sy;
-
       overlay.classList.remove('open');
 
       requestAnimationFrame(() => {
-        currentFlyer.style.transition =
-          'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease';
-        currentFlyer.style.borderRadius = `${scaledRadiusX}px / ${scaledRadiusY}px`;
-        currentFlyer.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.32)';
-        currentFlyer.style.borderColor = isMobile
-          ? 'rgba(255, 255, 255, 0.38)'
-          : 'rgba(255, 255, 255, 0.16)';
+        currentFlyer.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
         currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
       });
 
@@ -814,7 +804,7 @@
       currentFlyer.addEventListener('transitionend', (e) => {
         if (e.propertyName === 'transform') done();
       }, { once: true });
-      setTimeout(done, 430);
+      setTimeout(done, 410);
     }
 
     overlay.addEventListener('scroll', () => {
