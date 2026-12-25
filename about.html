@@ -515,7 +515,7 @@
     }
     .close-btn:hover { background: var(--red-hi); transform: scale(1.14); }
 
-    /* Pure GPU Transform Animation with Springy Overshoot */
+    /* Pure GPU Transform Animation with Springy Overshoot on Open */
     .flying-photo {
       position: fixed;
       z-index: 2010;
@@ -776,7 +776,7 @@
       const sy = back.height / dest.height;
 
       overlay.classList.remove('open');
-      currentFlyer.style.transition = '';
+      currentFlyer.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
       currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
 
       let cleaned = false;
@@ -791,7 +791,7 @@
         isClosing = false;
       };
       currentFlyer.addEventListener('transitionend', done, { once: true });
-      setTimeout(done, 480);
+      setTimeout(done, 400);
     }
 
     overlay.addEventListener('scroll', () => {
