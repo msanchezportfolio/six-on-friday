@@ -222,7 +222,7 @@
     }
     .logo-wrap.pop { transform: scale(1.03); }
 
-   @media (max-width: 640px) {
+    @media (max-width: 640px) {
       .hero { padding: 1.5rem 1rem 2.75rem; }
       .logo-wrap { aspect-ratio: 16 / 10; margin-bottom: 1.15rem; }
       .glow-spot { width: 150px; height: 95px; filter: blur(24px); }
@@ -560,7 +560,6 @@
       const img = document.createElement('img');
       img.src = photo.src;
       img.alt = photo.alt;
-      if (idx === 0) img.classList.add('active');
       bandSlides.appendChild(img);
 
       const dot = document.createElement('span');
@@ -586,6 +585,14 @@
         logoWrap.classList.add('glowing');
       }
       logoWrap.classList.add('unfolded');
+
+      const firstImg = bandSlides.querySelector('img');
+      if (firstImg) {
+        requestAnimationFrame(() => {
+          firstImg.classList.add('active');
+        });
+      }
+
       startCycling();
     }
 
