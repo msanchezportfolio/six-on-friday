@@ -18,13 +18,13 @@
     }
 
     :root {
-      --bg: #0e0e11;
-      --card: #18181d;
-      --red: #9e0b0f;
-      --red-hi: #c41217;
+      --bg: #16161b;
+      --card: #22222a;
+      --red: #c41e24;
+      --red-hi: #e03238;
       --txt: #f4f4f6;
       --muted: #c8c8d0;
-      --line: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.09);
       --display: 'Debute', 'Chakra Petch', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,7 +73,7 @@
       height: 520px;
       top: 38%;
       right: 12%;
-      background: radial-gradient(circle, rgba(196, 18, 23, 0.26) 0%, rgba(158, 11, 15, 0.08) 36%, transparent 60%);
+      background: radial-gradient(circle, rgba(210, 45, 55, 0.24) 0%, rgba(196, 18, 23, 0.08) 36%, transparent 60%);
     }
     .light-yellow {
       width: 540px;
@@ -127,7 +127,7 @@
 
     /* Sticky Frosted Header */
     header { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); }
-    header::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,17,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
+    header::before { content: ""; position: absolute; inset: 0; background: rgba(22, 22, 27, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: -1; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; text-decoration: none; color: var(--txt); }
     .brand img { height: 50px; width: auto; display: block; }
@@ -149,7 +149,7 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(14,14,17,0.92);
+        background: rgba(22, 22, 27, 0.94);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         padding: 0 1.5rem;
@@ -178,7 +178,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 24%, rgba(196, 18, 23, 0.26), transparent 50%),
+        radial-gradient(circle at 50% 24%, rgba(210, 45, 55, 0.24), transparent 50%),
         radial-gradient(circle at 24% 28%, rgba(37, 99, 235, 0.20), transparent 48%),
         radial-gradient(circle at 76% 28%, rgba(147, 51, 234, 0.20), transparent 48%);
       opacity: 0;
@@ -201,7 +201,7 @@
       margin: 0 auto 1.35rem;
       border-radius: 14px;
       border: 1.5px solid rgba(255, 255, 255, 0);
-      background: rgba(24, 24, 29, 0);
+      background: rgba(34, 34, 42, 0);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0);
       cursor: pointer;
       user-select: none;
@@ -214,10 +214,10 @@
     }
     .logo-wrap.unfolded {
       border-color: rgba(255, 255, 255, 0.16);
-      background: rgba(24, 24, 29, 0.85);
+      background: rgba(34, 34, 42, 0.85);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 38px rgba(158, 11, 15, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.58),
+        0 0 38px rgba(196, 30, 36, 0.24),
         0 0 48px rgba(59, 130, 246, 0.18);
     }
     .logo-wrap.pop { transform: scale(1.03); }
@@ -314,7 +314,7 @@
       position: absolute;
       inset: auto 0 0 0;
       height: 32%;
-      background: linear-gradient(to top, rgba(14, 14, 17, 0.55), transparent);
+      background: linear-gradient(to top, rgba(22, 22, 27, 0.55), transparent);
       pointer-events: none;
     }
     .slide-dots {
@@ -405,7 +405,7 @@
     .sub { font-family: var(--display); font-size: 0.85rem; letter-spacing: 0.26em; color: var(--muted); margin-top: 0.35rem; margin-bottom: 0.45rem; }
     .hero p { max-width: 620px; margin: 0 auto 1.35rem; color: var(--muted); font-size: 1rem; }
     .btn { display: inline-block; background: var(--red); color: #fff; padding: 0.85rem 1.8rem; border-radius: 6px; text-decoration: none; font-weight: 700; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; }
-    .btn:hover { background: var(--red-hi); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196, 18, 23, 0.35); }
+    .btn:hover { background: var(--red-hi); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224, 50, 56, 0.35); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
     /* Content Sections */
@@ -414,13 +414,13 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     h2 { font-family: var(--display); font-size: 1.95rem; letter-spacing: 0.05em; margin-bottom: 1.5rem; border-left: 4px solid var(--red); padding-left: 0.85rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .card { background: rgba(24, 24, 29, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+    .card { background: rgba(34, 34, 42, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
     .card h3 { color: #fff; margin-bottom: 0.5rem; font-size: 1.1rem; }
     .card p { color: var(--muted); font-size: 0.95rem; }
 
     /* Full-Width Booking Form & In-Page Confirmation */
     form { display: grid; gap: 1rem; width: 100%; }
-    input, textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: rgba(24, 24, 29, 0.88); color: var(--txt); font-family: inherit; font-size: 0.95rem; }
+    input, textarea { width: 100%; padding: 0.85rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: rgba(34, 34, 42, 0.88); color: var(--txt); font-family: inherit; font-size: 0.95rem; }
     textarea { resize: none; }
     input:focus, textarea:focus { outline: none; border-color: var(--red-hi); }
 
@@ -435,15 +435,15 @@
     }
     .form-status.success {
       display: block;
-      background: rgba(24, 24, 29, 0.95);
+      background: rgba(34, 34, 42, 0.95);
       border: 1px solid rgba(46, 204, 113, 0.45);
       border-left: 4px solid #2ecc71;
       color: var(--txt);
     }
     .form-status.error {
       display: block;
-      background: rgba(24, 24, 29, 0.95);
-      border: 1px solid rgba(196, 18, 23, 0.55);
+      background: rgba(34, 34, 42, 0.95);
+      border: 1px solid rgba(224, 50, 56, 0.55);
       border-left: 4px solid var(--red-hi);
       color: var(--txt);
     }
