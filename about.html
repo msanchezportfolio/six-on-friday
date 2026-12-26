@@ -163,7 +163,7 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    section { max-width: 1060px; margin: 0 auto; padding: 3.75rem 1.5rem; border-bottom: 1px solid var(--line); }
+    section { max-width: 1120px; margin: 0 auto; padding: 3.75rem 1.5rem; border-bottom: 1px solid var(--line); }
     h1, h2 { font-family: var(--display); letter-spacing: 0.05em; border-left: 4px solid var(--red); padding-left: 0.85rem; margin-bottom: 1.25rem; }
     h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
     h2 { font-size: 1.85rem; }
@@ -171,7 +171,7 @@
     .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
 
     /* ============================================================
-       60FPS OPTIMIZED "MEET THE BAND" SECTION
+       CLEAN 5-CARD HORIZONTAL ROW "MEET THE BAND" SECTION
        ============================================================ */
     .meet-section {
       position: relative;
@@ -179,42 +179,41 @@
     }
 
     .scatter-stage {
-      position: relative;
-      height: 610px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.15rem;
       width: 100%;
-      margin-top: 1rem;
+      margin-top: 1.25rem;
     }
 
     /* Liquid Glass Member Cards (Neutral-warm charcoal with soft red undertone) */
     .member-card {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      width: 222px;
-      border-radius: 26px;
-      padding: 0.72rem 0.72rem 0.95rem;
+      width: 100%;
+      border-radius: 22px;
+      padding: 0.62rem 0.62rem 0.9rem;
       background: linear-gradient(
         145deg,
         rgba(56, 56, 68, 0.90) 0%,
         rgba(34, 34, 42, 0.90) 55%,
         rgba(85, 32, 38, 0.72) 100%
       );
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
         inset 0 -10px 18px rgba(0, 0, 0, 0.18),
-        0 16px 34px rgba(0, 0, 0, 0.38),
-        0 0 24px rgba(210, 45, 55, 0.16);
+        0 14px 30px rgba(0, 0, 0, 0.36),
+        0 0 22px rgba(210, 45, 55, 0.14);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       overflow: hidden;
       will-change: transform;
-      transform: rotate(var(--rot));
       transition:
-        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
         box-shadow 0.3s ease,
         border-color 0.3s ease;
-      animation: cardFloat var(--float-dur, 6.5s) ease-in-out var(--float-delay, 0s) infinite;
     }
 
     /* Glossy Specular Sweep Overlay */
@@ -225,43 +224,27 @@
       border-radius: inherit;
       background: linear-gradient(
         125deg,
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(255, 255, 255, 0.05) 32%,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.04) 32%,
         transparent 58%
       );
-      opacity: 0.75;
+      opacity: 0.72;
       pointer-events: none;
     }
 
     .member-card:hover {
-      animation-play-state: paused;
-      transform: rotate(0deg) scale(1.07) translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-6px) scale(1.03);
+      border-color: rgba(255, 255, 255, 0.52);
       box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.7),
+        inset 0 2px 2px rgba(255, 255, 255, 0.65),
         inset 0 -8px 20px rgba(210, 45, 55, 0.18),
-        0 22px 44px rgba(0, 0, 0, 0.48),
-        0 0 38px rgba(224, 50, 56, 0.35);
+        0 20px 40px rgba(0, 0, 0, 0.48),
+        0 0 34px rgba(224, 50, 56, 0.32);
       z-index: 20;
     }
 
-    /* Pause all bobbing cards on desktop while a bio modal is open */
-    body.modal-open .member-card {
-      animation-play-state: paused;
-    }
-
-    /* Keep the card frame in place; only the img inside hides during flight */
-    .member-card.is-active {
-      animation-play-state: paused;
-    }
-
     .member-card:active {
-      transform: rotate(0deg) scale(0.96);
-    }
-
-    @keyframes cardFloat {
-      0%, 100% { translate: 0 0; }
-      50%      { translate: 0 -7px; }
+      transform: translateY(-2px) scale(0.97);
     }
 
     .member-card img {
@@ -270,7 +253,7 @@
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      border-radius: 19px;
+      border-radius: 16px;
       display: block;
       background: #1a1a20;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -281,17 +264,16 @@
     .last-name { display: none; }
     .member-role { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); }
 
-    /* Scattered Positions + Staggered Gentle Bobbing */
-    .m1 { top: 4%; left: 3%; --rot: -4deg; --float-dur: 6.2s; --float-delay: 0s; }
-    .m2 { top: 2%; left: 38.5%; --rot: 3deg; --float-dur: 7s; --float-delay: -1.4s; }
-    .m3 { top: 6%; right: 3%; --rot: -3deg; --float-dur: 6.6s; --float-delay: -2.6s; }
-    .m4 { bottom: 4%; left: 18%; --rot: 4deg; --float-dur: 7.4s; --float-delay: -0.9s; }
-    .m5 { bottom: 3%; right: 17%; --rot: -3.5deg; --float-dur: 6.8s; --float-delay: -3.2s; }
+    /* Tablet: 3 + 2 balanced row wrap */
+    @media (max-width: 960px) {
+      .scatter-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
 
-    /* Lightweight, Warm Glass Row List on Mobile */
+    /* Mobile: Lightweight stacked row list */
     @media (max-width: 768px) {
       .scatter-stage {
-        height: auto;
         display: flex;
         flex-direction: column;
         gap: 0.9rem;
@@ -299,8 +281,6 @@
       }
 
       .member-card {
-        position: static;
-        width: 100%;
         display: flex;
         align-items: center;
         gap: 1rem;
@@ -312,9 +292,6 @@
           rgba(34, 34, 42, 0.95) 60%,
           rgba(82, 32, 38, 0.84) 100%
         );
-        transform: none;
-        --rot: 0deg;
-        animation: none;
         box-shadow:
           inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
           0 10px 22px rgba(0, 0, 0, 0.36);
@@ -533,7 +510,7 @@
     }
     .close-btn:hover { background: var(--red-hi); transform: scale(1.12); }
 
-    /* Pure GPU Transform-Only Flight Animation (Smooth, No Bounce) */
+    /* Pure GPU Transform-Only Flight Animation */
     .flying-photo {
       position: fixed;
       z-index: 2010;
@@ -609,7 +586,7 @@
     <p class="hint">Tap any photo to read their bio.</p>
 
     <div class="scatter-stage">
-      <div class="member-card m1" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Lucy is an original member of the band. She...">
+      <div class="member-card" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Lucy is an original member of the band. She...">
         <img src="images/lucy-bio.jpg" alt="Lucy Bullock" />
         <div class="member-info">
           <div class="member-label">Lucy<span class="last-name"> Bullock</span></div>
@@ -617,7 +594,7 @@
         </div>
       </div>
 
-      <div class="member-card m2" data-name="Matthew Sanchez" data-role="Keyboard" data-bio="Matthew is an original member of the band. His personal music taste leans toward dance, electro-pop, and reggaeton, but he still enjoys every moment of playing rock music with the band. Off the stage, he works as a mechanical engineer and enjoys exploring new nature preserves in the Chicagoland area.">
+      <div class="member-card" data-name="Matthew Sanchez" data-role="Keyboard" data-bio="Matthew is an original member of the band. His personal music taste leans toward dance, electro-pop, and reggaeton, but he still enjoys every moment of playing rock music with the band. Off the stage, he works as a mechanical engineer and enjoys exploring new nature preserves in the Chicagoland area.">
         <img src="images/matthew-bio.jpg" alt="Matthew Sanchez" />
         <div class="member-info">
           <div class="member-label">Matthew<span class="last-name"> Sanchez</span></div>
@@ -625,7 +602,7 @@
         </div>
       </div>
 
-      <div class="member-card m3" data-name="Nathan McKann" data-role="Lead Guitar" data-bio="Nathan joined Six on Friday in 2018. He...">
+      <div class="member-card" data-name="Nathan McKann" data-role="Lead Guitar" data-bio="Nathan joined Six on Friday in 2018. He...">
         <img src="images/nathan-bio.jpg" alt="Nathan McKann" />
         <div class="member-info">
           <div class="member-label">Nathan<span class="last-name"> McKann</span></div>
@@ -633,7 +610,7 @@
         </div>
       </div>
 
-      <div class="member-card m4" data-name="Zach Olbur" data-role="Bass Guitar" data-bio="Zach joined Six on Friday in 2018. His...">
+      <div class="member-card" data-name="Zach Olbur" data-role="Bass Guitar" data-bio="Zach joined Six on Friday in 2018. His...">
         <img src="images/logo-6.svg" alt="Zach Olbur" />
         <div class="member-info">
           <div class="member-label">Zach<span class="last-name"> Olbur</span></div>
@@ -641,7 +618,7 @@
         </div>
       </div>
 
-      <div class="member-card m5" data-name="JD Corso" data-role="Drums" data-bio="JD is an original member of the band. He...">
+      <div class="member-card" data-name="JD Corso" data-role="Drums" data-bio="JD is an original member of the band. He...">
         <img src="images/jd-bio.jpg" alt="JD Corso" />
         <div class="member-info">
           <div class="member-label">JD<span class="last-name"> Corso</span></div>
@@ -746,7 +723,6 @@
       bioText.textContent = card.dataset.bio;
 
       const start = activeImg.getBoundingClientRect();
-      const rot = getComputedStyle(card).getPropertyValue('--rot').trim() || '0deg';
 
       overlay.scrollTop = 0;
       overlay.classList.add('open');
@@ -767,7 +743,7 @@
       const sy = start.height / dest.height;
 
       flyer.style.transition = 'none';
-      flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
+      flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
       document.body.appendChild(flyer);
       activeImg.style.visibility = 'hidden';
 
@@ -775,7 +751,7 @@
         requestAnimationFrame(() => {
           if (!flyer) return;
           flyer.style.transition = '';
-          flyer.style.transform = 'translate3d(0, 0, 0) scale(1, 1) rotate(0deg)';
+          flyer.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
         });
       });
     }
@@ -789,7 +765,6 @@
       const currentCard = activeCard;
       const dest = photoSlot.getBoundingClientRect();
       const back = currentImg.getBoundingClientRect();
-      const rot = getComputedStyle(currentCard).getPropertyValue('--rot').trim() || '0deg';
 
       const dx = back.left - dest.left;
       const dy = back.top - dest.top;
@@ -800,7 +775,7 @@
 
       requestAnimationFrame(() => {
         currentFlyer.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
-        currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy}) rotate(${rot})`;
+        currentFlyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
       });
 
       let cleaned = false;
