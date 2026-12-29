@@ -291,7 +291,7 @@
       border-radius: inherit;
       overflow: hidden;
       opacity: 0;
-      transition: opacity 0.55s ease 0.08s;
+      transition: opacity 0.45s ease 0.06s;
     }
     .logo-wrap.unfolded .band-slides { opacity: 1; }
     .band-slides img {
@@ -361,7 +361,7 @@
       mask-position: center;
       opacity: 1;
       will-change: opacity, transform;
-      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .logo-wrap.unfolded .logo-flash-mask {
       opacity: 0;
@@ -382,7 +382,7 @@
     }
     .logo-flash-mask img.active {
       opacity: 1;
-      animation: flashZoom 0.32s ease-out forwards;
+      animation: flashZoom 0.18s ease-out forwards;
     }
     @keyframes flashZoom {
       from { transform: scale(1); }
@@ -601,7 +601,7 @@
       startCycling();
     }
 
-    /* 1.5-Second Masked FastShot Zoom-Flash Intro (Runs Once per Session) */
+    /* 800ms Masked FastShot Zoom-Flash Intro (Runs Once per Session) */
     (async function runFastShotIntro() {
       if (sessionStorage.getItem('sof_logo_fastshot_done')) {
         stageLights.classList.add('sweeping');
@@ -618,17 +618,23 @@
         return img;
       });
 
-      // Preload so cuts are instant with zero blank frames
-      await Promise.all(flashImgs.map(img =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })
-      ));
+      // Preload AND decode pixels so mobile doesn't drop the first flashes
+      await Promise.all(flashImgs.map(async img => {
+        if (!img.complete) {
+          await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+        }
+        if (img.decode) {
+          try { await img.decode(); } catch (e) {}
+        }
+      }));
+
+      // Let the phone finish painting the stage before starting the 800ms timer
+      await new Promise(resolve => setTimeout(resolve, 120));
 
       stageLights.classList.add('sweeping');
 
       const totalMs = 800;
-      const perPhotoMs = totalMs / flashImgs.length; // 300ms each for 5 photos
+      const perPhotoMs = totalMs / flashImgs.length; // 160ms each for 5 photos
       let idx = 0;
 
       flashImgs[0].classList.add('active');
