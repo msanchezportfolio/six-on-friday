@@ -145,8 +145,46 @@
       .links.open { max-height: 360px; opacity: 1; visibility: visible; padding: 0.75rem 1.5rem 1.25rem; border-bottom-color: var(--line); }
       .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
-      .beam { width: 70vw; filter: blur(32px); }
-      .beam-center { width: 64vw; }
+
+      /* Keep the three stage beams separated on vertical screens */
+      .stage-lights {
+        background:
+          radial-gradient(ellipse 65% 40% at 0% 0%, rgba(37, 99, 235, 0.14), transparent 65%),
+          radial-gradient(ellipse 65% 40% at 100% 0%, rgba(147, 51, 234, 0.14), transparent 65%),
+          radial-gradient(ellipse 60% 35% at 50% 45%, rgba(210, 45, 55, 0.08), transparent 65%);
+      }
+
+      .beam {
+        width: 34vw;
+        filter: blur(20px);
+        opacity: 0.75;
+      }
+
+      .beam-left {
+        left: -14%;
+        transform: rotate(-16deg);
+      }
+
+      .beam-center {
+        width: 28vw;
+      }
+
+      .beam-right {
+        right: -14%;
+        transform: rotate(16deg);
+      }
+
+      /* Keep the intro sweep tighter on mobile so beams don't cross */
+      @keyframes sweepLeft {
+        0%   { transform: rotate(-22deg); opacity: 0.4; }
+        55%  { transform: rotate(-14deg); opacity: 0.85; }
+        100% { transform: rotate(-16deg); opacity: 0.75; }
+      }
+      @keyframes sweepRight {
+        0%   { transform: rotate(22deg); opacity: 0.4; }
+        55%  { transform: rotate(14deg); opacity: 0.85; }
+        100% { transform: rotate(16deg); opacity: 0.75; }
+      }
     }
 
     /* Hero with Multi-Color Stage Glow & Full-Size Photo Frame */
