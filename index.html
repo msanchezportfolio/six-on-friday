@@ -340,38 +340,50 @@
       transform: scale(1.2);
     }
 
-    /* Red 6 Emblem: Neon Bar-Sign Power-On & Glow */
+    /* Dim Silhouette + Crisp Bottom-to-Top Fill Loading Intro */
+    .logo-ghost {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      height: 82%;
+      width: auto;
+      z-index: 3;
+      pointer-events: none;
+      filter: grayscale(1) brightness(0.45);
+      opacity: 0.35;
+      transition: opacity 0.45s ease;
+    }
+    .logo-wrap.unfolded .logo-ghost {
+      opacity: 0;
+    }
+
     #hero-logo {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate3d(-50%, -50%, 0) scale(1);
+      transform: translate3d(-50%, -50%, 0);
       height: 82%;
       width: auto;
       z-index: 4;
       pointer-events: none;
-      opacity: 0;
-      will-change: opacity, transform, filter;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      clip-path: inset(100% 0 0 0);
+      opacity: 1;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #hero-logo.neon-on {
-      animation: neonPowerOn 1.7s ease-out forwards;
+    #hero-logo.fill-up {
+      animation: fillLogoUp 1.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
     }
     .logo-wrap.unfolded #hero-logo {
       animation: none;
+      clip-path: inset(0 0 0 0);
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(1.06);
-      filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0));
+      transform: translate3d(-50%, -50%, 0) scale(1.05);
     }
 
-    @keyframes neonPowerOn {
-      0%   { opacity: 0.08; filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0)) brightness(0.6); }
-      10%  { opacity: 0.95; filter: drop-shadow(0 0 18px rgba(224, 50, 56, 0.9)) drop-shadow(0 0 38px rgba(196, 30, 36, 0.75)) brightness(1.3); }
-      16%  { opacity: 0.12; filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0)) brightness(0.7); }
-      22%  { opacity: 1;    filter: drop-shadow(0 0 22px rgba(224, 50, 56, 0.95)) drop-shadow(0 0 46px rgba(196, 30, 36, 0.8)) brightness(1.35); }
-      32%  { opacity: 0.35; filter: drop-shadow(0 0 6px rgba(224, 50, 56, 0.35)) brightness(0.9); }
-      40%  { opacity: 1;    filter: drop-shadow(0 0 20px rgba(224, 50, 56, 0.9)) drop-shadow(0 0 44px rgba(196, 30, 36, 0.72)) brightness(1.22); }
-      100% { opacity: 1;    filter: drop-shadow(0 0 16px rgba(224, 50, 56, 0.8)) drop-shadow(0 0 34px rgba(196, 30, 36, 0.6)) brightness(1.12); }
+    @keyframes fillLogoUp {
+      from { clip-path: inset(100% 0 0 0); }
+      to   { clip-path: inset(0% 0 0 0); }
     }
 
     .mini-logo { position: absolute; width: 22px; height: auto; left: 50%; top: 50%; pointer-events: none; user-select: none; z-index: 10; }
@@ -464,6 +476,7 @@
       </div>
       <div class="band-slides" id="band-slides"></div>
       <div class="slide-dots" id="slide-dots"></div>
+      <img class="logo-ghost" src="images/logo-6.svg" alt="" aria-hidden="true" />
       <img id="hero-logo" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
     </div>
     <img class="hero-wordmark" src="images/Six on Friday Full Logo White.svg" alt="Six on Friday" />
@@ -578,22 +591,21 @@
       startCycling();
     }
 
-    /* Neon Sign Power-On Intro (Runs Once per Session) */
-    (function runNeonIntro() {
-      if (sessionStorage.getItem('sof_logo_intro_done')) {
+    /* Bottom-to-Top Fill Loading Intro (Runs Once per Session) */
+    (function runLogoIntro() {
+      if (sessionStorage.getItem('sof_logo_fill_done')) {
         stageLights.classList.add('sweeping');
         unfoldStage(false);
         return;
       }
-      sessionStorage.setItem('sof_logo_intro_done', '1');
+      sessionStorage.setItem('sof_logo_fill_done', '1');
 
       stageLights.classList.add('sweeping');
       requestAnimationFrame(() => {
-        heroLogo.classList.add('neon-on');
+        heroLogo.classList.add('fill-up');
       });
 
-      // Hold the glowing neon 6 briefly, then unfold into the band photos
-      setTimeout(() => unfoldStage(true), 1750);
+      setTimeout(() => unfoldStage(true), 1600);
     })();
 
     /* Tap-to-Burst Mini Logos on the Stage Frame */
