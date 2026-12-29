@@ -130,7 +130,7 @@
         padding: 1.5rem 1.25rem 1.6rem;
       }
       .band-hero h1 {
-        font-size: 1.75rem;
+        font-size: 1.85rem;
         margin-bottom: 0.6rem;
       }
       .band-hero .lead {
@@ -145,7 +145,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Staggered Word & Heading Fade-In on About Us (First Visit per Session Only) */
+    /* Staggered Word & Heading Fade-In on About Us & Meet the Band (First Visit per Session Only) */
     .fade-up {
       opacity: 0;
       transform: translateY(16px);
@@ -165,7 +165,7 @@
 
     section { max-width: 1120px; margin: 0 auto; padding: 3.75rem 1.5rem; border-bottom: 1px solid var(--line); }
     h1, h2 { font-family: var(--display); letter-spacing: 0.05em; border-left: 4px solid var(--red); padding-left: 0.85rem; margin-bottom: 1.25rem; }
-    h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+    h1 { font-size: 1.85rem; }
     h2 { font-size: 1.85rem; }
     .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 1rem; }
     .hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
@@ -582,10 +582,10 @@
   </div>
 
   <section class="meet-section">
-    <h2>Meet the Band</h2>
-    <p class="hint">Tap on a member to read their bio.</p>
+    <h2 class="fade-up" style="--delay: 0.56s;">Meet the Band</h2>
+    <p class="hint fade-up" style="--delay: 0.66s;">Tap on a member to read their bio.</p>
 
-    <div class="scatter-stage">
+    <div class="scatter-stage fade-up" style="--delay: 0.78s;">
       <div class="member-card" data-name="Lucy Bullock" data-role="Lead Vocals" data-bio="Lucy is an original member of the band. She...">
         <img src="images/lucy-bio.jpg" alt="Lucy Bullock" />
         <div class="member-info">
