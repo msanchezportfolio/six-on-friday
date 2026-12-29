@@ -96,7 +96,6 @@
     .stage-lights.sweeping .light-yellow   { animation: driftYellow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .stage-lights.sweeping .light-blue-low { animation: driftBlueLow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Controlled Sweeps so Orbs Settle Without Colliding */
     @keyframes driftBlue {
       0%   { transform: translate3d(-10vw, -8vh, 0) scale(0.88); opacity: 0.5; }
       45%  { transform: translate3d(8vw, 6vh, 0) scale(1.08); opacity: 1; }
@@ -192,7 +191,7 @@
       to { opacity: 1; }
     }
 
-    /* Fixed Full-Size Stage Container (Zero Layout Shift) */
+    /* Fixed Full-Size Stage Container */
     .logo-wrap {
       position: relative;
       display: block;
@@ -341,7 +340,7 @@
       transform: scale(1.2);
     }
 
-    /* Red 6 Emblem: Smooth GPU Fade-In & Scale Out */
+    /* Red 6 Emblem: Neon Bar-Sign Power-On & Glow */
     #hero-logo {
       position: absolute;
       top: 50%;
@@ -351,50 +350,28 @@
       width: auto;
       z-index: 4;
       pointer-events: none;
-      opacity: 1;
-      will-change: opacity, transform;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #hero-logo.tracing {
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(0.95);
+      will-change: opacity, transform, filter;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #hero-logo.neon-on {
+      animation: neonPowerOn 1.7s ease-out forwards;
     }
     .logo-wrap.unfolded #hero-logo {
+      animation: none;
       opacity: 0;
       transform: translate3d(-50%, -50%, 0) scale(1.06);
+      filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0));
     }
 
-    /* Lightweight White Vector Line Trace */
-    .trace-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate3d(-50%, -50%, 0);
-      height: 82%;
-      width: auto;
-      z-index: 5;
-      pointer-events: none;
-      overflow: visible;
-      will-change: opacity;
-      transition: opacity 0.45s ease;
-    }
-    .trace-overlay.fade-out { opacity: 0; }
-    .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
-      fill: none !important;
-      stroke: rgba(255, 255, 255, 0.92) !important;
-      stroke-width: 2.2px;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      animation: drawTrace 0.95s cubic-bezier(0.35, 0, 0.25, 1) forwards;
-    }
-    @media (min-width: 769px) {
-      .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
-        stroke-width: 4px;
-      }
-    }
-    @keyframes drawTrace {
-      to { stroke-dashoffset: 0; }
+    @keyframes neonPowerOn {
+      0%   { opacity: 0.08; filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0)) brightness(0.6); }
+      10%  { opacity: 0.95; filter: drop-shadow(0 0 18px rgba(224, 50, 56, 0.9)) drop-shadow(0 0 38px rgba(196, 30, 36, 0.75)) brightness(1.3); }
+      16%  { opacity: 0.12; filter: drop-shadow(0 0 0 rgba(224, 50, 56, 0)) brightness(0.7); }
+      22%  { opacity: 1;    filter: drop-shadow(0 0 22px rgba(224, 50, 56, 0.95)) drop-shadow(0 0 46px rgba(196, 30, 36, 0.8)) brightness(1.35); }
+      32%  { opacity: 0.35; filter: drop-shadow(0 0 6px rgba(224, 50, 56, 0.35)) brightness(0.9); }
+      40%  { opacity: 1;    filter: drop-shadow(0 0 20px rgba(224, 50, 56, 0.9)) drop-shadow(0 0 44px rgba(196, 30, 36, 0.72)) brightness(1.22); }
+      100% { opacity: 1;    filter: drop-shadow(0 0 16px rgba(224, 50, 56, 0.8)) drop-shadow(0 0 34px rgba(196, 30, 36, 0.6)) brightness(1.12); }
     }
 
     .mini-logo { position: absolute; width: 22px; height: auto; left: 50%; top: 50%; pointer-events: none; user-select: none; z-index: 10; }
@@ -487,7 +464,7 @@
       </div>
       <div class="band-slides" id="band-slides"></div>
       <div class="slide-dots" id="slide-dots"></div>
-      <img id="hero-logo" class="tracing" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
+      <img id="hero-logo" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
     </div>
     <img class="hero-wordmark" src="images/Six on Friday Full Logo White.svg" alt="Six on Friday" />
     <div class="sub">ROCK COVER BAND</div>
@@ -601,55 +578,22 @@
       startCycling();
     }
 
-    /* Unified Intro Sequence for Both Mobile & Desktop */
-    (async function runLogoTrace() {
-      if (sessionStorage.getItem('sof_logo_traced')) {
-        heroLogo.classList.remove('tracing');
+    /* Neon Sign Power-On Intro (Runs Once per Session) */
+    (function runNeonIntro() {
+      if (sessionStorage.getItem('sof_logo_intro_done')) {
         stageLights.classList.add('sweeping');
         unfoldStage(false);
         return;
       }
-      sessionStorage.setItem('sof_logo_traced', '1');
+      sessionStorage.setItem('sof_logo_intro_done', '1');
 
-      try {
-        const res = await fetch('images/logo-6.svg');
-        const svgText = await res.text();
-        const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-        const srcSvg = doc.querySelector('svg');
-        if (!srcSvg) throw new Error('No SVG found');
+      stageLights.classList.add('sweeping');
+      requestAnimationFrame(() => {
+        heroLogo.classList.add('neon-on');
+      });
 
-        const traceSvg = srcSvg.cloneNode(true);
-        traceSvg.removeAttribute('width');
-        traceSvg.removeAttribute('height');
-        traceSvg.classList.add('trace-overlay');
-
-        traceSvg.querySelectorAll('path, rect, circle, polygon, ellipse').forEach(el => {
-          const len = (typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600) * 1.02;
-          el.style.strokeDasharray = len;
-          el.style.strokeDashoffset = len;
-        });
-
-        if (document.readyState !== 'complete') {
-          await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
-        }
-        await new Promise(resolve => setTimeout(resolve, 180));
-
-        requestAnimationFrame(() => {
-          logoWrap.appendChild(traceSvg);
-          stageLights.classList.add('sweeping');
-
-          requestAnimationFrame(() => {
-            setTimeout(() => heroLogo.classList.remove('tracing'), 140);
-            setTimeout(() => traceSvg.classList.add('fade-out'), 980);
-            setTimeout(() => traceSvg.remove(), 1450);
-            setTimeout(() => unfoldStage(true), 1120);
-          });
-        });
-      } catch (err) {
-        heroLogo.classList.remove('tracing');
-        stageLights.classList.add('sweeping');
-        unfoldStage(true);
-      }
+      // Hold the glowing neon 6 briefly, then unfold into the band photos
+      setTimeout(() => unfoldStage(true), 1750);
     })();
 
     /* Tap-to-Burst Mini Logos on the Stage Frame */
