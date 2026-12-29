@@ -291,7 +291,7 @@
       border-radius: inherit;
       overflow: hidden;
       opacity: 0;
-      transition: opacity 0.6s ease 0.1s;
+      transition: opacity 0.55s ease 0.08s;
     }
     .logo-wrap.unfolded .band-slides { opacity: 1; }
     .band-slides img {
@@ -325,7 +325,7 @@
       display: flex;
       gap: 6px;
       opacity: 0;
-      transition: opacity 0.4s ease 0.3s;
+      transition: opacity 0.4s ease 0.25s;
     }
     .logo-wrap.unfolded .slide-dots { opacity: 1; }
     .slide-dots span {
@@ -340,50 +340,53 @@
       transform: scale(1.2);
     }
 
-    /* Dim Silhouette + Crisp Bottom-to-Top Fill Loading Intro */
-    .logo-ghost {
+    /* Masked FastShot Zoom-Flash Stage Inside the "6" Logo */
+    .logo-flash-mask {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate3d(-50%, -50%, 0);
       height: 82%;
-      width: auto;
-      z-index: 3;
-      pointer-events: none;
-      filter: grayscale(1) brightness(0.45);
-      opacity: 0.35;
-      transition: opacity 0.45s ease;
-    }
-    .logo-wrap.unfolded .logo-ghost {
-      opacity: 0;
-    }
-
-    #hero-logo {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate3d(-50%, -50%, 0);
-      height: 82%;
-      width: auto;
+      aspect-ratio: 1 / 1;
       z-index: 4;
       pointer-events: none;
-      clip-path: inset(100% 0 0 0);
+      background: var(--red);
+      -webkit-mask-image: url('images/logo-6.svg');
+      mask-image: url('images/logo-6.svg');
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
       opacity: 1;
-      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #hero-logo.fill-up {
-      animation: fillLogoUp 1.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-    }
-    .logo-wrap.unfolded #hero-logo {
-      animation: none;
-      clip-path: inset(0 0 0 0);
+    .logo-wrap.unfolded .logo-flash-mask {
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(1.05);
+      transform: translate3d(-50%, -50%, 0) scale(1.06);
     }
 
-    @keyframes fillLogoUp {
-      from { clip-path: inset(100% 0 0 0); }
-      to   { clip-path: inset(0% 0 0 0); }
+    .logo-flash-mask img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1);
+      filter: contrast(1.12) saturate(1.1);
+      will-change: transform, opacity;
+    }
+    .logo-flash-mask img.active {
+      opacity: 1;
+      animation: flashZoom 0.32s ease-out forwards;
+    }
+    @keyframes flashZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.16); }
     }
 
     .mini-logo { position: absolute; width: 22px; height: auto; left: 50%; top: 50%; pointer-events: none; user-select: none; z-index: 10; }
@@ -476,8 +479,7 @@
       </div>
       <div class="band-slides" id="band-slides"></div>
       <div class="slide-dots" id="slide-dots"></div>
-      <img class="logo-ghost" src="images/logo-6.svg" alt="" aria-hidden="true" />
-      <img id="hero-logo" src="images/logo-6.svg" alt="Six on Friday Guitar Emblem" />
+      <div class="logo-flash-mask" id="logo-flash-mask" aria-hidden="true"></div>
     </div>
     <img class="hero-wordmark" src="images/Six on Friday Full Logo White.svg" alt="Six on Friday" />
     <div class="sub">ROCK COVER BAND</div>
@@ -536,10 +538,18 @@
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
     const stageLights = document.getElementById('stage-lights');
-    const heroLogo = document.getElementById('hero-logo');
     const logoWrap = document.getElementById('logo-wrap');
+    const flashMask = document.getElementById('logo-flash-mask');
     const bandSlides = document.getElementById('band-slides');
     const slideDots = document.getElementById('slide-dots');
+
+    const flashPhotos = [
+      'images/JDFastShot.jpg',
+      'images/LucyFastShot.JPG',
+      'images/NathanFastShot.jpg',
+      'images/Lucy&MatthewFastShot.jpg',
+      'images/JD2FastShot.jpg'
+    ];
 
     const bandPhotos = [
       { src: 'images/LMN.JPG', alt: 'Durty Nellies' },
@@ -591,21 +601,48 @@
       startCycling();
     }
 
-    /* Bottom-to-Top Fill Loading Intro (Runs Once per Session) */
-    (function runLogoIntro() {
-      if (sessionStorage.getItem('sof_logo_fill_done')) {
+    /* 1.5-Second Masked FastShot Zoom-Flash Intro (Runs Once per Session) */
+    (async function runFastShotIntro() {
+      if (sessionStorage.getItem('sof_logo_fastshot_done')) {
         stageLights.classList.add('sweeping');
         unfoldStage(false);
         return;
       }
-      sessionStorage.setItem('sof_logo_fill_done', '1');
+      sessionStorage.setItem('sof_logo_fastshot_done', '1');
 
-      stageLights.classList.add('sweeping');
-      requestAnimationFrame(() => {
-        heroLogo.classList.add('fill-up');
+      const flashImgs = flashPhotos.map(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        flashMask.appendChild(img);
+        return img;
       });
 
-      setTimeout(() => unfoldStage(true), 1600);
+      // Preload so cuts are instant with zero blank frames
+      await Promise.all(flashImgs.map(img =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })
+      ));
+
+      stageLights.classList.add('sweeping');
+
+      const totalMs = 1500;
+      const perPhotoMs = totalMs / flashImgs.length; // 300ms each for 5 photos
+      let idx = 0;
+
+      flashImgs[0].classList.add('active');
+
+      const flashTimer = setInterval(() => {
+        flashImgs[idx].classList.remove('active');
+        idx++;
+        if (idx >= flashImgs.length) {
+          clearInterval(flashTimer);
+          unfoldStage(true);
+          return;
+        }
+        flashImgs[idx].classList.add('active');
+      }, perPhotoMs);
     })();
 
     /* Tap-to-Burst Mini Logos on the Stage Frame */
