@@ -228,7 +228,7 @@
       .glow-spot { width: 150px; height: 95px; filter: blur(24px); }
     }
 
-    /* Backlit Stage-Light Orbs Sweeping Around Frame (Gradient-Only for Smooth Mobile 60fps) */
+    /* Backlit Stage-Light Orbs Sweeping Around Frame */
     .frame-backglow {
       position: absolute;
       inset: -34px;
@@ -386,7 +386,12 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
-      animation: drawTrace 1.05s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+      animation: drawTrace 0.95s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+    @media (min-width: 769px) {
+      .trace-overlay path, .trace-overlay rect, .trace-overlay circle, .trace-overlay polygon, .trace-overlay ellipse {
+        stroke-width: 4px;
+      }
     }
     @keyframes drawTrace {
       to { stroke-dashoffset: 0; }
@@ -619,7 +624,7 @@
         traceSvg.classList.add('trace-overlay');
 
         traceSvg.querySelectorAll('path, rect, circle, polygon, ellipse').forEach(el => {
-          const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600;
+          const len = (typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600) * 1.02;
           el.style.strokeDasharray = len;
           el.style.strokeDashoffset = len;
         });
@@ -635,9 +640,9 @@
 
           requestAnimationFrame(() => {
             setTimeout(() => heroLogo.classList.remove('tracing'), 140);
-            setTimeout(() => traceSvg.classList.add('fade-out'), 880);
-            setTimeout(() => traceSvg.remove(), 1350);
-            setTimeout(() => unfoldStage(true), 1050);
+            setTimeout(() => traceSvg.classList.add('fade-out'), 980);
+            setTimeout(() => traceSvg.remove(), 1450);
+            setTimeout(() => unfoldStage(true), 1120);
           });
         });
       } catch (err) {
