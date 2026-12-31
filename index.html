@@ -105,6 +105,7 @@
     }
 
     /* Subtle Drifting Stage Fog (GPU transform-only, zero blur repaints) */
+/* Visible Drifting Stage Fog */
     .fog {
       position: absolute;
       left: -25%;
@@ -114,31 +115,31 @@
     }
 
     .fog-back {
-      bottom: -8%;
-      height: 56vh;
+      bottom: -4%;
+      height: 68vh;
       background:
-        radial-gradient(ellipse 42% 58% at 22% 72%, rgba(180, 195, 225, 0.085), transparent 72%),
-        radial-gradient(ellipse 48% 54% at 62% 80%, rgba(190, 175, 225, 0.075), transparent 72%),
-        radial-gradient(ellipse 38% 50% at 88% 68%, rgba(220, 190, 200, 0.065), transparent 70%);
-      animation: fogDriftBack 22s ease-in-out infinite alternate;
+        radial-gradient(ellipse 46% 62% at 20% 62%, rgba(180, 195, 235, 0.20), transparent 70%),
+        radial-gradient(ellipse 52% 58% at 58% 70%, rgba(195, 175, 235, 0.18), transparent 70%),
+        radial-gradient(ellipse 42% 54% at 88% 58%, rgba(225, 185, 200, 0.16), transparent 68%);
+      animation: fogDriftBack 14s ease-in-out infinite alternate;
     }
 
     .fog-front {
-      bottom: -12%;
-      height: 44vh;
+      bottom: -8%;
+      height: 55vh;
       background:
-        radial-gradient(ellipse 50% 62% at 35% 78%, rgba(225, 232, 245, 0.07), transparent 70%),
-        radial-gradient(ellipse 44% 58% at 74% 82%, rgba(210, 200, 235, 0.065), transparent 72%);
-      animation: fogDriftFront 16s ease-in-out infinite alternate;
+        radial-gradient(ellipse 54% 66% at 32% 72%, rgba(225, 232, 250, 0.18), transparent 68%),
+        radial-gradient(ellipse 48% 60% at 76% 74%, rgba(210, 195, 240, 0.16), transparent 70%);
+      animation: fogDriftFront 10s ease-in-out infinite alternate;
     }
 
     @keyframes fogDriftBack {
-      from { transform: translate3d(-4%, 0, 0); }
-      to   { transform: translate3d(4%, -3%, 0); }
+      from { transform: translate3d(-6%, 0, 0); }
+      to   { transform: translate3d(6%, -4%, 0); }
     }
     @keyframes fogDriftFront {
-      from { transform: translate3d(5%, 2%, 0); }
-      to   { transform: translate3d(-5%, -2%, 0); }
+      from { transform: translate3d(7%, 3%, 0); }
+      to   { transform: translate3d(-7%, -3%, 0); }
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
