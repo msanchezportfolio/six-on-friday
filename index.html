@@ -104,42 +104,42 @@
       100% { transform: rotate(22deg); opacity: 0.85; }
     }
 
-    /* Subtle Drifting Stage Fog (GPU transform-only, zero blur repaints) */
-/* Visible Drifting Stage Fog */
+    /* Colored Stage-Fog Pockets (No White Overlay) */
     .fog {
       position: absolute;
       left: -25%;
       width: 150%;
       pointer-events: none;
       will-change: transform;
+      mix-blend-mode: screen;
     }
 
     .fog-back {
-      bottom: -4%;
-      height: 68vh;
+      bottom: -6%;
+      height: 58vh;
       background:
-        radial-gradient(ellipse 46% 62% at 20% 62%, rgba(180, 195, 235, 0.20), transparent 70%),
-        radial-gradient(ellipse 52% 58% at 58% 70%, rgba(195, 175, 235, 0.18), transparent 70%),
-        radial-gradient(ellipse 42% 54% at 88% 58%, rgba(225, 185, 200, 0.16), transparent 68%);
-      animation: fogDriftBack 14s ease-in-out infinite alternate;
+        radial-gradient(ellipse 28% 46% at 16% 68%, rgba(59, 130, 246, 0.18), transparent 72%),
+        radial-gradient(ellipse 30% 42% at 54% 78%, rgba(147, 51, 234, 0.16), transparent 72%),
+        radial-gradient(ellipse 26% 40% at 86% 64%, rgba(210, 45, 55, 0.14), transparent 70%);
+      animation: fogDriftBack 18s ease-in-out infinite alternate;
     }
 
     .fog-front {
-      bottom: -8%;
-      height: 55vh;
+      bottom: -10%;
+      height: 46vh;
       background:
-        radial-gradient(ellipse 54% 66% at 32% 72%, rgba(225, 232, 250, 0.18), transparent 68%),
-        radial-gradient(ellipse 48% 60% at 76% 74%, rgba(210, 195, 240, 0.16), transparent 70%);
-      animation: fogDriftFront 10s ease-in-out infinite alternate;
+        radial-gradient(ellipse 32% 48% at 32% 76%, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(ellipse 28% 44% at 72% 82%, rgba(168, 85, 247, 0.13), transparent 72%);
+      animation: fogDriftFront 13s ease-in-out infinite alternate;
     }
 
     @keyframes fogDriftBack {
       from { transform: translate3d(-6%, 0, 0); }
-      to   { transform: translate3d(6%, -4%, 0); }
+      to   { transform: translate3d(6%, -3%, 0); }
     }
     @keyframes fogDriftFront {
-      from { transform: translate3d(7%, 3%, 0); }
-      to   { transform: translate3d(-7%, -3%, 0); }
+      from { transform: translate3d(7%, 2%, 0); }
+      to   { transform: translate3d(-7%, -2%, 0); }
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
