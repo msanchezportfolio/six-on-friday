@@ -184,7 +184,7 @@
       .links li a { display: block; text-align: right; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .links li:last-child a { border-bottom: none; }
 
-      /* Keep the three stage beams separated on vertical screens */
+      /* Two wider side beams on mobile (hide center beam so none look skinny) */
       .stage-lights {
         background:
           radial-gradient(ellipse 65% 40% at 0% 0%, rgba(37, 99, 235, 0.14), transparent 65%),
@@ -193,39 +193,53 @@
       }
 
       .beam {
-        width: 34vw;
-        filter: blur(20px);
-        opacity: 0.75;
+        width: 68vw;
+        filter: blur(28px);
+        opacity: 0.72;
       }
 
       .beam-left {
-        left: -14%;
-        transform: rotate(-16deg);
+        left: -26%;
+        transform: rotate(-18deg);
       }
 
       .beam-center {
-        width: 28vw;
+        display: none;
       }
 
       .beam-right {
-        right: -14%;
-        transform: rotate(16deg);
+        right: -26%;
+        transform: rotate(18deg);
       }
 
-      /* Keep the intro sweep tighter on mobile so beams don't cross */
       @keyframes sweepLeft {
-        0%   { transform: rotate(-22deg); opacity: 0.4; }
-        55%  { transform: rotate(-14deg); opacity: 0.85; }
-        100% { transform: rotate(-16deg); opacity: 0.75; }
+        0%   { transform: rotate(-24deg); opacity: 0.4; }
+        55%  { transform: rotate(-16deg); opacity: 0.85; }
+        100% { transform: rotate(-18deg); opacity: 0.72; }
       }
       @keyframes sweepRight {
-        0%   { transform: rotate(22deg); opacity: 0.4; }
-        55%  { transform: rotate(14deg); opacity: 0.85; }
-        100% { transform: rotate(16deg); opacity: 0.75; }
+        0%   { transform: rotate(24deg); opacity: 0.4; }
+        55%  { transform: rotate(16deg); opacity: 0.85; }
+        100% { transform: rotate(18deg); opacity: 0.72; }
       }
 
-      .fog-back  { height: 48vh; }
-      .fog-front { height: 38vh; }
+      /* Wide, blended horizon fog bank on mobile */
+      .fog-back {
+        bottom: -4%;
+        height: 40vh;
+        background:
+          radial-gradient(ellipse 95% 42% at 20% 80%, rgba(59, 130, 246, 0.16), transparent 72%),
+          radial-gradient(ellipse 100% 38% at 60% 85%, rgba(147, 51, 234, 0.15), transparent 72%),
+          radial-gradient(ellipse 90% 36% at 90% 78%, rgba(210, 45, 55, 0.12), transparent 70%);
+      }
+
+      .fog-front {
+        bottom: -6%;
+        height: 32vh;
+        background:
+          radial-gradient(ellipse 105% 44% at 35% 86%, rgba(99, 102, 241, 0.13), transparent 70%),
+          radial-gradient(ellipse 95% 40% at 75% 88%, rgba(168, 85, 247, 0.12), transparent 72%);
+      }
     }
 
     /* Hero with Multi-Color Stage Glow & Full-Size Photo Frame */
