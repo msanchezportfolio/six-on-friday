@@ -38,7 +38,7 @@
       overflow-x: hidden;
     }
 
-    /* Combined Full-Width Stage Wash + Overhead Angled Beams */
+    /* Combined Full-Width Stage Wash + Overhead Angled Beams + Stage Fog */
     .stage-lights {
       position: fixed;
       inset: 0;
@@ -102,6 +102,43 @@
       0%   { transform: rotate(30deg); opacity: 0.45; }
       55%  { transform: rotate(19deg); opacity: 0.95; }
       100% { transform: rotate(22deg); opacity: 0.85; }
+    }
+
+    /* Subtle Drifting Stage Fog (GPU transform-only, zero blur repaints) */
+    .fog {
+      position: absolute;
+      left: -25%;
+      width: 150%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .fog-back {
+      bottom: -8%;
+      height: 56vh;
+      background:
+        radial-gradient(ellipse 42% 58% at 22% 72%, rgba(180, 195, 225, 0.085), transparent 72%),
+        radial-gradient(ellipse 48% 54% at 62% 80%, rgba(190, 175, 225, 0.075), transparent 72%),
+        radial-gradient(ellipse 38% 50% at 88% 68%, rgba(220, 190, 200, 0.065), transparent 70%);
+      animation: fogDriftBack 22s ease-in-out infinite alternate;
+    }
+
+    .fog-front {
+      bottom: -12%;
+      height: 44vh;
+      background:
+        radial-gradient(ellipse 50% 62% at 35% 78%, rgba(225, 232, 245, 0.07), transparent 70%),
+        radial-gradient(ellipse 44% 58% at 74% 82%, rgba(210, 200, 235, 0.065), transparent 72%);
+      animation: fogDriftFront 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogDriftBack {
+      from { transform: translate3d(-4%, 0, 0); }
+      to   { transform: translate3d(4%, -3%, 0); }
+    }
+    @keyframes fogDriftFront {
+      from { transform: translate3d(5%, 2%, 0); }
+      to   { transform: translate3d(-5%, -2%, 0); }
     }
 
     header, main, section, footer { position: relative; z-index: 1; }
@@ -185,6 +222,9 @@
         55%  { transform: rotate(14deg); opacity: 0.85; }
         100% { transform: rotate(16deg); opacity: 0.75; }
       }
+
+      .fog-back  { height: 48vh; }
+      .fog-front { height: 38vh; }
     }
 
     /* Hero with Multi-Color Stage Glow & Full-Size Photo Frame */
@@ -451,6 +491,8 @@
     <span class="beam beam-left"></span>
     <span class="beam beam-center"></span>
     <span class="beam beam-right"></span>
+    <span class="fog fog-back"></span>
+    <span class="fog fog-front"></span>
   </div>
 
   <header>
